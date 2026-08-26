@@ -16,7 +16,7 @@ const organizationJsonLd = {
   url: SITE_URL,
   description: DEFAULT_DESCRIPTION,
   email: 'alphaacademicresearch@gmail.com',
-  telephone: ['+91-730-654-1212', '+44-7403-895087'],
+  telephone: ['+91-730-654-1212'],
   areaServed: 'Worldwide',
   parentOrganization: {
     '@type': 'Organization',
