@@ -3,6 +3,9 @@ import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { WhatsAppButton } from './WhatsAppButton';
+import { ScrollToTop } from './ScrollToTop';
+import { BackToTop } from './BackToTop';
+import { BackBar } from './BackBar';
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from '../seo/seo-config';
 
 const organizationJsonLd = {
@@ -37,6 +40,9 @@ export function Layout() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Scroll to top of page on every route change */}
+      <ScrollToTop />
+
       {/* Site-wide structured data */}
       <script
         type="application/ld+json"
@@ -100,13 +106,17 @@ export function Layout() {
         </div>
       </header>
 
+      {/* Back-to-previous-page bar (hidden on home) */}
+      <BackBar />
+
       {/* Page Content */}
       <main id="main-content">
         <Outlet />
       </main>
 
-      {/* Floating WhatsApp button on every page */}
+      {/* Floating WhatsApp + Go-to-top buttons on every page */}
       <WhatsAppButton />
+      <BackToTop />
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
@@ -185,6 +195,15 @@ export function Layout() {
           </div>
 
           <div className="border-t border-gray-800 pt-8">
+            <div className="flex justify-center mb-6">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300 transition"
+              >
+                ↑ Back to top
+              </button>
+            </div>
             <p className="text-center text-sm text-gray-400 mb-2">
               &copy; 2026 Alpha Academic Research Consultants. All rights reserved.
             </p>
