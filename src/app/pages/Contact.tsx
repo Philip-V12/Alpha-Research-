@@ -1,5 +1,6 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone } from 'lucide-react';
 import { Seo } from '../components/Seo';
+import { EnquiryForm } from '../components/EnquiryForm';
 
 export function Contact() {
   return (
@@ -33,10 +34,15 @@ export function Contact() {
                 <a href="tel:+917306541212" className="hover:text-teal-600 transition">+91 730 654 1212</a>
               </p>
               <p className="text-gray-700">
-                
+                <a href="tel:+447403895087" className="hover:text-teal-600 transition">+44 7403 895087</a>
               </p>
               <p className="text-gray-700">Available 24/7</p>
             </div>
+          </div>
+
+          {/* Enquiry form with multiple file upload — emails us directly */}
+          <div className="mb-12">
+            <EnquiryForm />
           </div>
 
           <div className="bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-6 md:p-12 rounded-3xl text-center">
