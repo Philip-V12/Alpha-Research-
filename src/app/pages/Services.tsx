@@ -25,9 +25,28 @@ export function Services() {
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title="Our Services | Alpha Research Academic Consultancy"
-        description="Explore Alpha Research services across statistical analysis, subject-wise research support, dissertation and manuscript writing, and academic formatting — each with dedicated, SEO-optimized guidance and zero plagiarism."
-        keywords={['academic research services', 'statistical analysis services', 'dissertation writing services', 'manuscript writing', 'research methodology help', 'academic formatting services', 'SPSS analysis', 'R programming support']}
+        title="Academic Research Services India | Thesis, Statistics, Journal Publication | Alpha Research"
+        description="18+ academic research services: thesis writing, PhD synopsis, statistical analysis (SPSS/MATLAB/R), research paper writing, Scopus/SCI/IEEE journal publication, editing & formatting. Zero plagiarism, iThenticate certified. India, UAE, UK."
+        keywords={[
+          'academic research services India',
+          'thesis writing services India',
+          'statistical analysis service India',
+          'dissertation writing service',
+          'research paper writing service',
+          'journal publication service India',
+          'Scopus publication service',
+          'PhD synopsis writing service',
+          'SPSS analysis service India',
+          'MATLAB analysis service',
+          'R programming for research',
+          'research methodology writing service',
+          'literature review writing service',
+          'academic editing and proofreading India',
+          'LaTeX formatting service',
+          'APA MLA Harvard referencing',
+          'manuscript writing service India',
+          'zero plagiarism research service',
+        ]}
       />
 
       {/* Hero */}
