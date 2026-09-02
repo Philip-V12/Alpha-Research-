@@ -4,17 +4,54 @@ import { TechnicalPageLayout } from '../../components/TechnicalPageLayout';
 export function ThesisStatisticsPage() {
   return (
     <TechnicalPageLayout
-      title="Thesis Statistics Help"
-      subtitle="Expert Statistical Analysis for Academic Research"
-      description="Professional statistical analysis support for thesis and dissertations using MATLAB, SPSS, R, Python, and advanced statistical tools."
+      title="Statistical Analysis for PhD Thesis India"
+      subtitle="Expert SPSS, MATLAB, R & Python Analysis for Research"
+      description="Professional statistical analysis service for PhD thesis and dissertations in India. SPSS, AMOS, MATLAB, R, Python — descriptive & inferential analysis, regression, ANOVA, SEM — with iThenticate reports and zero plagiarism."
       icon={<LineChart className="w-12 h-12 text-white" />}
-      primaryKeywords={['Thesis statistics help', 'Statistical analysis services', 'PhD statistics support', 'SPSS analysis', 'Data analysis for thesis']}
-      secondaryKeywords={['Quantitative analysis', 'Regression analysis', 'ANOVA', 'Factor analysis', 'Research statistics', 'Thesis data analysis']}
-      sections={[
-        { title: 'Statistical Analysis Services', content: 'Complete statistical support including data collection, cleaning, analysis using SPSS, MATLAB, R, and Python, and interpretation of results for your thesis chapters.' },
-        { title: 'Why Choose Us', content: 'Expert statisticians with PhD qualifications, zero plagiarism guarantee, publication-quality tables and figures, and comprehensive interpretation for your thesis.' }
+      primaryKeywords={[
+        'statistical analysis for PhD thesis India',
+        'thesis statistics help',
+        'SPSS analysis for thesis India',
+        'MATLAB analysis service',
+        'data analysis for PhD India',
+        'R analysis for research',
+        'thesis data analysis service India',
       ]}
-      relatedLinks={{ title: 'Related', links: [{ name: 'SPSS Services', url: '/tools/spss' }, { name: 'MATLAB', url: '/tools/matlab' }, { name: 'Research Papers', url: '/services/research-paper' }] }}
+      secondaryKeywords={[
+        'regression analysis thesis',
+        'ANOVA analysis help India',
+        'SEM AMOS analysis',
+        'factor analysis service',
+        'quantitative analysis PhD',
+        'descriptive statistics thesis',
+        'inferential statistics help',
+        'Python data analysis research',
+        'publication quality tables figures',
+        'PhD statistics support India',
+      ]}
+      sections={[
+        {
+          title: 'Statistical Analysis Services for PhD Thesis',
+          content: 'Alpha Research provides complete statistical analysis support for PhD and Masters thesis scholars across India, UAE, UK, USA, and Australia. Our expert statisticians handle data collection, cleaning, coding, and analysis using SPSS, AMOS, MATLAB, R, and Python — delivering publication-quality tables, figures, and written interpretation for your thesis chapters.',
+        },
+        {
+          title: 'Statistical Techniques We Cover',
+          content: 'Descriptive statistics, regression analysis (linear, logistic, multiple), ANOVA / MANOVA, factor analysis, SEM (AMOS), correlation, reliability analysis (Cronbach alpha), chi-square tests, t-tests, cluster analysis, and more — across engineering, management, medical, social sciences, and nursing.',
+        },
+        {
+          title: 'Why Choose Alpha Research for Thesis Statistics',
+          content: 'Zero plagiarism guarantee, iThenticate AI and similarity index reports included, expert interpretation in plain academic language, and 24/7 WhatsApp support. Our statisticians hold PhD qualifications and have supported hundreds of scholars across India and internationally.',
+        },
+      ]}
+      relatedLinks={{
+        title: 'Related Services',
+        links: [
+          { name: 'SPSS Analysis', url: '/tools/spss' },
+          { name: 'MATLAB Analysis', url: '/tools/matlab' },
+          { name: 'Full Thesis Writing', url: '/services/thesis-chapters' },
+          { name: 'Research Paper Writing', url: '/services/research-paper' },
+        ],
+      }}
     />
   );
 }
