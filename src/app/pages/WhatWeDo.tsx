@@ -128,9 +128,23 @@ export function WhatWeDo() {
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title="What We Do | Alpha Research Academic Consultancy"
-        description="Discover what Alpha Research does: statistical analysis, engineering simulation, academic formatting, journal publication, and end-to-end PhD thesis and dissertation support across MATLAB, SPSS, ANSYS, and LaTeX."
-        keywords={['what we do', 'academic research services', 'thesis statistics', 'engineering simulation', 'journal publication', 'PhD thesis support', 'academic formatting']}
+        title="What We Do | End-to-End PhD & Research Support | Alpha Research India"
+        description="Alpha Research delivers end-to-end academic support: thesis & dissertation writing, PhD synopsis, SPSS/MATLAB/R statistical analysis, ANSYS/CFD simulation, LaTeX formatting, and Scopus/SCI/IEEE journal publication — zero plagiarism guaranteed."
+        keywords={[
+          'end to end PhD research support',
+          'thesis and dissertation writing India',
+          'statistical analysis SPSS MATLAB R',
+          'ANSYS CFD simulation support',
+          'LaTeX formatting service',
+          'Scopus SCI IEEE journal publication',
+          'academic research support India',
+          'PhD thesis writing service',
+          'engineering research help India',
+          'management research help India',
+          'medical thesis help India',
+          'zero plagiarism PhD thesis India',
+          'full research support service',
+        ]}
       />
 
       {/* Banner-Style Slider */}
