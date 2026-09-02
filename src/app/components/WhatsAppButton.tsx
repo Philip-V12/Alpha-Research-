@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import whatsappLogo from '../../imports/whatsapp-logo-png_seeklogo-430728-1.png';
+import { trackEvent } from './analytics-client';
 
 const WHATSAPP_URL =
   'https://wa.me/917306541212?text=' + encodeURIComponent("Hi, I'd like help with my work");
@@ -11,6 +12,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
+      onClick={() => trackEvent('contact_whatsapp', { source: 'floating_button' })}
       className="fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full shadow-xl hover:shadow-2xl overflow-hidden"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
