@@ -1,14 +1,23 @@
 import { Mail, Phone } from 'lucide-react';
+import { Link } from 'react-router';
 import { Seo } from '../components/Seo';
-import { EnquiryForm } from '../components/EnquiryForm';
 
 export function Contact() {
   return (
     <div className="min-h-screen">
       <Seo
-        title="Contact Us | Alpha Research Academic Consultancy"
-        description="Get in touch with Alpha Research for thesis writing, statistics, editing, research papers, and journal publication support. Email alphaacademicresearch@gmail.com or call +91 730 654 1212."
-        keywords={['contact Alpha Research', 'academic research help', 'thesis writing contact', 'journal publication support']}
+        title="Contact Alpha Research | Thesis & Research Support India | +91 730 654 1212"
+        description="Contact Alpha Research for thesis writing, PhD synopsis, statistical analysis, research paper writing, and journal publication support. Email info@alpharesearch.study or WhatsApp +91 730 654 1212. 24/7 support across India, UAE, UK, USA."
+        keywords={[
+          'contact Alpha Research India',
+          'thesis writing help contact',
+          'PhD research consultancy contact',
+          'academic research support contact',
+          'research paper writing enquiry',
+          'journal publication help contact',
+          'WhatsApp thesis help India',
+          'academic consultancy phone India',
+        ]}
       />
       <section className="bg-teal-600 text-white py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,6 +33,9 @@ export function Contact() {
               <Mail className="w-12 h-12 text-teal-600 mb-4" />
               <h3 className="text-xl font-bold mb-2">Email Us</h3>
               <p className="text-gray-700 break-words">
+                <a href="mailto:info@alpharesearch.study" className="hover:text-teal-600 transition">info@alpharesearch.study</a>
+              </p>
+              <p className="text-gray-500 text-sm break-words mt-1">
                 <a href="mailto:alphaacademicresearch@gmail.com" className="hover:text-teal-600 transition">alphaacademicresearch@gmail.com</a>
               </p>
             </div>
@@ -37,9 +49,18 @@ export function Contact() {
             </div>
           </div>
 
-          {/* Enquiry form with multiple file upload — emails us directly */}
-          <div className="mb-12">
-            <EnquiryForm />
+          {/* Point visitors to the dedicated enquiry form */}
+          <div className="bg-teal-50 border-2 border-teal-200 rounded-3xl p-6 md:p-10 text-center mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-3">Have a specific requirement?</h2>
+            <p className="text-gray-600 mb-6">
+              Send us your enquiry and attach your files — it comes straight to our team.
+            </p>
+            <Link
+              to="/enquire"
+              className="inline-flex items-center justify-center bg-teal-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-teal-700 hover:shadow-xl transition"
+            >
+              Enquire Now
+            </Link>
           </div>
 
           <div className="bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-6 md:p-12 rounded-3xl text-center">
