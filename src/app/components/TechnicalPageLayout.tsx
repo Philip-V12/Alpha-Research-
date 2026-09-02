@@ -1,8 +1,9 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { ArrowRight, CheckCircle, Mail } from 'lucide-react';
 import { ReactNode } from 'react';
 import { Seo } from './Seo';
-import { SITE_NAME } from '../seo/seo-config';
+import { ServiceMiniForm } from './ServiceMiniForm';
+import { SITE_NAME, SITE_URL } from '../seo/seo-config';
 
 interface TechnicalPageLayoutProps {
   title: string;
@@ -31,6 +32,39 @@ export function TechnicalPageLayout({
   sections,
   relatedLinks
 }: TechnicalPageLayoutProps) {
+  const location = useLocation();
+  const serviceJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: title,
+    alternateName: subtitle,
+    description,
+    url: `${SITE_URL}${location.pathname}`,
+    serviceType: 'Academic Research Consulting',
+    provider: {
+      '@type': 'ProfessionalService',
+      name: 'Alpha Academic Research Consultants',
+      alternateName: 'Alpha Research',
+      url: SITE_URL,
+      telephone: '+91-730-654-1212',
+      email: 'info@alpharesearch.study',
+    },
+    areaServed: [
+      'India', 'UAE', 'United Kingdom', 'United States',
+      'Australia', 'Qatar', 'Saudi Arabia', 'Germany', 'Austria',
+    ],
+    keywords: [...primaryKeywords, ...secondaryKeywords].join(', '),
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'INR',
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'Alpha Academic Research Consultants',
+      },
+    },
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       <Seo
@@ -38,6 +72,10 @@ export function TechnicalPageLayout({
         description={description}
         keywords={[...primaryKeywords, ...secondaryKeywords]}
         type="article"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
 
       {/* Hero Section */}
@@ -53,32 +91,6 @@ export function TechnicalPageLayout({
             </div>
           </div>
           <p className="text-base md:text-xl text-white/95 leading-relaxed max-w-4xl">{description}</p>
-        </div>
-      </section>
-
-      {/* Keywords Section */}
-      <section className="bg-white py-8 border-b-2 border-gray-100">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-4">
-            <h2 className="text-sm font-bold text-gray-500 uppercase mb-3">Primary Keywords</h2>
-            <div className="flex flex-wrap gap-2">
-              {primaryKeywords.map((keyword, index) => (
-                <span key={index} className="bg-teal-600 text-white px-4 py-2 rounded-lg font-semibold text-sm shadow-md">
-                  {keyword}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h2 className="text-sm font-bold text-gray-500 uppercase mb-3">Secondary Keywords</h2>
-            <div className="flex flex-wrap gap-2">
-              {secondaryKeywords.map((keyword, index) => (
-                <span key={index} className="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg font-medium text-sm border border-gray-200">
-                  {keyword}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -120,6 +132,9 @@ export function TechnicalPageLayout({
           </div>
         </section>
       )}
+
+      {/* Inline Quick-Quote Form */}
+      <ServiceMiniForm serviceName={title} />
 
       {/* CTA Section */}
       <section className="py-12 md:py-16 bg-white">
