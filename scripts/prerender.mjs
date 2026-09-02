@@ -28,7 +28,7 @@ const PORT = 4599;
 
 // All crawlable routes (keep in sync with routes.tsx / sitemap.xml)
 const ROUTES = [
-  '/', '/about', '/services', '/what-we-do', '/contact',
+  '/', '/about', '/services', '/what-we-do', '/contact', '/enquire',
   // New categorized service item pages
   '/services/statistical-analysis', '/services/spss-analysis', '/services/data-analysis',
   '/services/r-programming', '/services/computer-science', '/services/engineering',
