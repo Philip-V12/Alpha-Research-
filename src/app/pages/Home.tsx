@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { GraduationCap, Users, Shield, TrendingUp, Cpu, Microscope, Box, ArrowRight, CheckCircle } from 'lucide-react';
+import { GraduationCap, Shield, TrendingUp, Cpu, Microscope, Box, ArrowRight, CheckCircle, XCircle, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
 import { RunningBanner } from '../components/RunningBanner';
 import { Seo } from '../components/Seo';
@@ -9,16 +9,39 @@ export function Home() {
   return (
     <>
       <Seo
-        title="Alpha Research Academic Content and Journal Publication Consultancy"
-        description="Alpha Research offers end-to-end academic research support: thesis writing, statistics, editing, research papers, and journal publication (Scopus, SCI, IEEE, PubMed, ABDC) with zero plagiarism and zero AI detection."
+        title="Best Thesis Writing Service India | PhD Research Help | Alpha Research"
+        description="Alpha Research — trusted by PhD scholars across India, UAE & UK. Expert thesis writing, statistical analysis (SPSS/MATLAB/R), research paper writing, Scopus/SCI/IEEE journal publication. Zero plagiarism, iThenticate certified. IIM & IIT alumni team."
         keywords={[
-          'thesis assistance help', 'journal publication help', 'journal publication', 'thesis publication',
-          'thesis preparation', 'thesis content', 'manuscript preparation', 'manuscript publication',
-          'dissertation help', 'academic content preparation', 'academic research', 'thesis writing',
-          'research paper writing', 'PhD synopsis', 'thesis statistics', 'academic editing',
-          'academic proofreading', 'research proposal writing', 'literature review writing',
-          'Scopus publication', 'SCI journal publication', 'IEEE paper publication', 'PubMed publication',
-          'ABDC journal', 'plagiarism removal', 'zero plagiarism', 'zero AI detection', 'PhD thesis help',
+          'best thesis writing service India',
+          'thesis writing service India',
+          'PhD thesis help India',
+          'thesis writing experts India',
+          'research paper writing service India',
+          'journal publication help India',
+          'Scopus publication help India',
+          'SCI journal paper writing',
+          'IEEE publication support India',
+          'statistical analysis for PhD thesis',
+          'SPSS analysis for thesis India',
+          'MATLAB analysis service',
+          'dissertation writing service India',
+          'PhD synopsis writing service',
+          'academic research consultancy India',
+          'zero plagiarism thesis writing',
+          'zero AI detection research paper',
+          'iThenticate report India',
+          'thesis statistics help',
+          'research methodology help India',
+          'literature review writing service',
+          'academic editing service India',
+          'manuscript writing service India',
+          'Scopus indexed journal paper',
+          'PhD research guidance India',
+          'thesis assistance help',
+          'journal publication service',
+          'thesis preparation help',
+          'academic content development',
+          'IIM IIT alumni research consultancy',
         ]}
       />
 
@@ -68,10 +91,11 @@ export function Home() {
             </Link>
 
             {/* Stats Section */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-12 md:mt-20">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 mt-12 md:mt-20">
               {[
-                { number: '1000+', label: 'Published Papers' },
-                { number: '500+', label: 'PhD Scholars' },
+                { number: '18+', label: 'Services Offered' },
+                { number: '100%', label: 'Confidential Work' },
+                { number: '10+', label: 'Years Combined Experience' },
                 { number: '100%', label: 'Original Content' },
                 { number: '24/7', label: 'Expert Support' }
               ].map((stat, idx) => (
@@ -214,6 +238,115 @@ export function Home() {
               View All Services
               <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us — Comparison Table */}
+      <section className="py-16 md:py-24 bg-slate-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">How We Compare</h2>
+            <p className="text-gray-600 text-lg">Alpha Research vs. freelancers vs. generic services</p>
+          </div>
+          <div className="overflow-x-auto rounded-2xl border-2 border-teal-200 bg-white shadow-xl">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b-2 border-teal-100">
+                  <th className="text-left py-4 px-5 text-slate-600 font-semibold w-2/5">Feature</th>
+                  <th className="py-4 px-5 text-center bg-teal-600 text-white font-bold">Alpha Research</th>
+                  <th className="py-4 px-5 text-center text-slate-500 font-semibold">Freelancers</th>
+                  <th className="py-4 px-5 text-center text-slate-500 font-semibold">Generic Services</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { feature: 'Plagiarism-Free Guarantee', us: true, free: false, gen: 'Maybe' },
+                  { feature: 'Zero AI Detection', us: true, free: false, gen: 'Maybe' },
+                  { feature: 'Domain-Specific Experts', us: true, free: 'Sometimes', gen: 'Maybe' },
+                  { feature: 'iThenticate / Turnitin Similarity & AI Report', us: true, free: false, gen: false },
+                  { feature: 'End-to-End Journal Support', us: true, free: false, gen: false },
+                  { feature: 'Turnaround Commitment', us: true, free: 'Varies', gen: 'Varies' },
+                  { feature: '100% Confidential', us: true, free: 'Maybe', gen: true },
+                  { feature: 'Transparent Pricing', us: true, free: 'Varies', gen: false },
+                  { feature: 'Post-Delivery Revisions', us: true, free: 'Paid', gen: false },
+                ].map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? 'bg-slate-50' : 'bg-white'}>
+                    <td className="py-3 px-5 text-slate-700 font-medium">{row.feature}</td>
+                    {[row.us, row.free, row.gen].map((val, j) => (
+                      <td key={j} className={`py-3 px-5 text-center ${j === 0 ? 'bg-teal-50' : ''}`}>
+                        {val === true ? (
+                          <CheckCircle className="text-teal-600 mx-auto" size={18} />
+                        ) : val === false ? (
+                          <XCircle className="text-red-400 mx-auto" size={18} />
+                        ) : (
+                          <span className="text-amber-500 text-xs font-semibold">{val}</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog / Resources Teaser */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-10 flex-wrap gap-4">
+            <div>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Research Insights</h2>
+              <p className="text-gray-500">Expert guides to navigate your academic journey</p>
+            </div>
+            <Link to="/blog" className="text-teal-600 font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
+              View all articles <ArrowRight size={14} />
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                tag: 'Thesis Writing',
+                title: 'How to Write a PhD Synopsis in 7 Steps',
+                excerpt: 'A clear, step-by-step guide to structuring your PhD synopsis — from research objectives to methodology and expected outcomes.',
+                readTime: '5 min read',
+                slug: 'how-to-write-phd-synopsis',
+              },
+              {
+                tag: 'Journal Publication',
+                title: 'Top Scopus Journals for Engineering Research (2025)',
+                excerpt: 'A curated list of high-impact Scopus-indexed journals open for submission, with acceptance rates and turnaround times.',
+                readTime: '7 min read',
+                slug: 'top-scopus-journals-engineering',
+              },
+              {
+                tag: 'Statistics',
+                title: 'SPSS vs. AMOS: Which Tool for Your Research?',
+                excerpt: 'When to use SPSS for descriptive statistics and when AMOS is the right choice for structural equation modelling.',
+                readTime: '4 min read',
+                slug: 'spss-vs-amos-research',
+              },
+            ].map((post, i) => (
+              <Link
+                key={i}
+                to={`/blog/${post.slug}`}
+                className="border-2 border-slate-100 rounded-2xl overflow-hidden hover:border-teal-300 hover:shadow-lg transition group"
+              >
+                <div className="bg-teal-600 h-2" />
+                <div className="p-5">
+                  <span className="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full mb-3">{post.tag}</span>
+                  <h3 className="font-bold text-slate-900 mb-2 text-sm leading-snug group-hover:text-teal-700 transition">{post.title}</h3>
+                  <p className="text-gray-500 text-xs leading-relaxed mb-4">{post.excerpt}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-slate-400 flex items-center gap-1"><Clock size={12} />{post.readTime}</span>
+                    <span className="text-teal-600 text-xs font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Read more <ArrowRight size={12} />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
