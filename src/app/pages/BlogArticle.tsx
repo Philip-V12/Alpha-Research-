@@ -127,24 +127,6 @@ export function BlogArticle() {
           </Link>
         </div>
 
-        {/* SEO metadata block — surfaced for transparency */}
-        <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 my-10">
-          <h2 className="text-sm font-bold text-gray-500 uppercase tracking-wide mb-4">SEO Details for This Article</h2>
-          <dl className="space-y-3 text-sm">
-            <div>
-              <dt className="font-semibold text-gray-800">Primary keyword</dt>
-              <dd className="text-gray-600">{article.primaryKeyword}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-gray-800">Secondary keywords</dt>
-              <dd className="text-gray-600">{article.secondaryKeywords.join(', ')}</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-gray-800">Meta description</dt>
-              <dd className="text-gray-600">{article.metaDescription}</dd>
-            </div>
-          </dl>
-        </div>
       </article>
 
       {/* Related articles */}
