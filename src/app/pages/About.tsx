@@ -6,9 +6,21 @@ export function About() {
   return (
     <div className="min-h-screen">
       <Seo
-        title="About Us | Alpha Research Academic Consultancy"
-        description="Alpha Academic Research Consultants is led by distinguished IIM and IIT alumni, delivering academic research, statistical analysis, and journal publication support with zero plagiarism and zero AI detection."
-        keywords={['about Alpha Research', 'academic research consultancy', 'IIM IIT alumni', 'PhD research support']}
+        title="About Alpha Research | IIM & IIT Alumni Academic Consultancy India"
+        description="Alpha Academic Research Consultants is led by IIM & IIT alumni under Olasco Ventures India Pvt. Ltd. We deliver thesis writing, PhD research support, statistical analysis, and Scopus/SCI journal publication with zero plagiarism and iThenticate certification."
+        keywords={[
+          'about Alpha Research',
+          'academic research consultancy India',
+          'IIM IIT alumni research consultancy',
+          'best academic consultancy India',
+          'PhD research support India',
+          'thesis writing experts India',
+          'Olasco Ventures India',
+          'zero plagiarism academic writing',
+          'iThenticate certified research',
+          'research consultancy IIM alumni',
+          'trusted thesis writing India',
+        ]}
       />
       <section className="bg-teal-600 text-white py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
