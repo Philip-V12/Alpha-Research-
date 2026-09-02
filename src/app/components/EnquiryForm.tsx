@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { Upload, X, FileText, Loader2, CheckCircle2, AlertCircle, Send } from 'lucide-react';
+import { COUNTRIES, DEFAULT_COUNTRY, validatePhone, type Country } from './countries';
+import { trackEvent } from './analytics-client';
 
 // FormSubmit delivers the submission straight to this inbox as an email.
 // The first time a submission is sent, FormSubmit emails this address a
@@ -33,6 +35,9 @@ export function EnquiryForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const [country, setCountry] = useState<Country>(DEFAULT_COUNTRY);
+  const [phone, setPhone] = useState('');
+  const [phoneError, setPhoneError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -56,6 +61,14 @@ export function EnquiryForm() {
     e.preventDefault();
     setErrorMsg('');
 
+    // Validate phone against the selected country's number format.
+    const phoneCheck = validatePhone(country, phone);
+    if (!phoneCheck.ok) {
+      setPhoneError(phoneCheck.message || 'Please enter a valid phone number.');
+      return;
+    }
+    setPhoneError('');
+
     if (totalBytes > MAX_TOTAL_MB * 1024 * 1024) {
       setErrorMsg(`Attachments exceed ${MAX_TOTAL_MB} MB. Please remove a file or send large files via email.`);
       return;
@@ -65,6 +78,8 @@ export function EnquiryForm() {
     try {
       const form = formRef.current!;
       const data = new FormData(form);
+      // Send the full international number (dial code + national number).
+      data.set('Phone', `${country.dial} ${phone.trim()}`);
       // Attach every selected file under the same field so FormSubmit
       // forwards all of them as email attachments.
       data.delete('attachment');
@@ -77,9 +92,16 @@ export function EnquiryForm() {
       });
 
       if (!res.ok) throw new Error(`Submission failed (${res.status})`);
+      trackEvent('generate_lead', {
+        form: 'enquiry_full',
+        service: (data.get('Service') as string) || 'unspecified',
+        has_attachments: files.length > 0,
+      });
       setStatus('success');
       form.reset();
       setFiles([]);
+      setPhone('');
+      setCountry(DEFAULT_COUNTRY);
     } catch (err) {
       setStatus('error');
       setErrorMsg(
@@ -142,8 +164,43 @@ export function EnquiryForm() {
           <input required name="Email" type="email" placeholder="you@example.com" className={inputBase} />
         </div>
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1">Phone / WhatsApp</label>
-          <input name="Phone" type="tel" placeholder="+91 ..." className={inputBase} />
+          <label className="block text-sm font-semibold text-gray-700 mb-1">Country code *</label>
+          <select
+            aria-label="Country code"
+            value={country.iso + country.dial}
+            onChange={(e) => {
+              const next = COUNTRIES.find((c) => c.iso + c.dial === e.target.value);
+              if (next) setCountry(next);
+              setPhoneError('');
+            }}
+            className={inputBase}
+          >
+            {COUNTRIES.map((c) => (
+              <option key={c.iso + c.dial} value={c.iso + c.dial}>
+                {c.dial} {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-semibold text-gray-700 mb-1">Phone / WhatsApp *</label>
+          <input
+            required
+            name="Phone"
+            type="tel"
+            inputMode="tel"
+            value={phone}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              if (phoneError) setPhoneError('');
+            }}
+            placeholder={country.example}
+            aria-invalid={Boolean(phoneError)}
+            className={`${inputBase} ${phoneError ? 'border-red-400 focus:border-red-500' : ''}`}
+          />
+          {phoneError && (
+            <p className="mt-1 text-xs text-red-600">{phoneError}</p>
+          )}
         </div>
         <div>
           <label className="block text-sm font-semibold text-gray-700 mb-1">Service needed</label>
