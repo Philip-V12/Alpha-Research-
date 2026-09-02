@@ -4,27 +4,51 @@ import { ChevronDown } from 'lucide-react';
 const FAQS = [
   {
     q: 'What thesis assistance and thesis preparation help do you provide?',
-    a: 'Alpha Research offers complete thesis assistance help — from topic selection and thesis preparation to thesis content development, chapter writing, statistical analysis, editing, and formatting. Every deliverable is 100% human-written with zero plagiarism and zero AI detection.',
+    a: 'Alpha Research offers complete thesis assistance — from topic selection and synopsis preparation to full chapter writing, statistical analysis (SPSS, MATLAB, R), editing, and journal-ready formatting. Every deliverable is 100% human-written with zero plagiarism and iThenticate AI and similarity index certificates.',
   },
   {
-    q: 'Do you offer dissertation help for PhD and Masters students?',
-    a: 'Yes. We provide end-to-end dissertation help including PhD synopsis writing, research proposal development, literature review, methodology, results, and discussion chapters, with unlimited revisions until your dissertation is submission-ready.',
+    q: 'Which is the best thesis writing service in India?',
+    a: 'Alpha Research is widely recognised as one of the most trusted thesis writing services in India, led by IIM & IIT alumni under Olasco Ventures India Pvt. Ltd. We offer end-to-end PhD and Masters thesis support — all chapters, statistical analysis, iThenticate reports, and unlimited revisions within scope — across engineering, management, medical, and social science disciplines.',
   },
   {
     q: 'How does your journal publication help work?',
-    a: 'Our journal publication help covers journal selection, manuscript preparation, formatting to journal guidelines, submission, and peer-review response handling. We support thesis publication and manuscript publication in Scopus, SCI/SCIE, IEEE, PubMed, and ABDC indexed journals.',
+    a: 'Our journal publication support covers journal selection, manuscript preparation, formatting to journal guidelines, submission, and peer-review response handling. We support publication in Scopus, SCI/SCIE, IEEE, PubMed, and ABDC indexed journals — with iThenticate plagiarism and AI reports included.',
   },
   {
-    q: 'What is included in manuscript preparation and manuscript publication support?',
-    a: 'Manuscript preparation includes structuring your paper, academic content preparation, language editing, reference formatting (LaTeX, IEEE, APA, MLA, Harvard), and plagiarism/AI checks. For manuscript publication we guide you through submission and revisions until acceptance.',
+    q: 'How to publish a research paper in a Scopus indexed journal from India?',
+    a: 'Alpha Research provides a step-by-step Scopus publication service: (1) journal selection matching your domain and impact factor target, (2) manuscript preparation and language editing, (3) formatting to Scopus journal guidelines, (4) submission support, and (5) peer-review response drafting until acceptance. We have helped hundreds of scholars from India publish in Scopus journals.',
   },
   {
     q: 'Can you help with thesis statistics and data analysis?',
-    a: 'Absolutely. Our experts handle thesis statistics and statistical data analysis using SPSS, MATLAB, R, and Python — including regression, ANOVA, and factor analysis — with publication-quality tables, figures, and interpretation.',
+    a: 'Absolutely. Our expert statisticians handle PhD thesis data analysis using SPSS, AMOS, MATLAB, R, and Python — covering descriptive statistics, regression, ANOVA, SEM, factor analysis, and more — with publication-quality tables, figures, and written interpretation delivered in 3–5 days.',
   },
   {
     q: 'Do you guarantee zero plagiarism and zero AI detection?',
-    a: 'Yes. All academic content preparation is original, human-written, and passes plagiarism and AI-detection checks, so your thesis, dissertation, research paper, or manuscript is authentic and defensible.',
+    a: 'Yes. All content is original and human-written. Every deliverable includes an iThenticate similarity index report and an AI detection certificate — so your thesis, research paper, or manuscript is fully authentic and passes university and journal checks.',
+  },
+  {
+    q: 'How much does thesis writing assistance cost in India?',
+    a: 'Full thesis support (up to 15,000 words) starts from ₹60,000. Statistical analysis starts from ₹10,000. PhD synopsis writing starts from ₹8,000. Research paper writing starts from ₹18,000. Journal publication support starts from ₹3,000. All prices are indicative — visit our Pricing page for full details or contact us for a free personalised quote.',
+  },
+  {
+    q: 'Is it legal to get help with a research paper or thesis in India?',
+    a: 'Academic research consultation, statistical analysis, editing, and publication guidance are entirely legal. We assist with structuring, analysis, language, and formatting — the intellectual direction, research idea, and ownership of your work remain entirely yours.',
+  },
+  {
+    q: 'How quickly can you deliver? Do you offer express turnaround?',
+    a: 'Yes. We offer 48-hour express delivery for urgent requirements, including on weekends. Standard turnaround: 3–5 days for statistical analysis, 5–10 days for research papers and journal manuscripts, 10–15 days for full thesis support.',
+  },
+  {
+    q: 'Do you support international students — UAE, UK, USA, Australia?',
+    a: 'Yes. We serve PhD and Masters scholars across India and 8+ countries including UAE, Qatar, Saudi Arabia, UK, USA, Australia, Germany, and Austria — with 24/7 WhatsApp support and delivery to any time zone.',
+  },
+  {
+    q: 'What subjects and domains does Alpha Research cover?',
+    a: 'We cover all major research domains: Engineering (Mechanical, Civil, CS, Electronics, Electrical, Aerospace), Management (Finance, HR, Marketing, Operations), Medical (MD, MS, MDS), Pharmacy, Nursing, Social Sciences, Economics, Mathematics, Computer Applications, and Biotechnology — across all Indian universities and international institutions.',
+  },
+  {
+    q: 'How do I get started with Alpha Research?',
+    a: 'Fill in our Enquire Now form with your requirement, subject area, and deadline — or WhatsApp us directly at +91 730 654 1212. Our team will respond within a few hours with a free consultation and personalised quote. No advance payment required to receive a quote.',
   },
 ];
 
