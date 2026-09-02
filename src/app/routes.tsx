@@ -6,6 +6,7 @@ import { Services } from "./pages/Services";
 import { WhatWeDo } from "./pages/WhatWeDo";
 import ServiceItem from "./pages/ServiceItem";
 import { Contact } from "./pages/Contact";
+import { Enquire } from "./pages/Enquire";
 
 // Technical Pages - Software & Tools
 import { ANSYSPage } from "./pages/technical/ANSYSPage";
@@ -39,6 +40,7 @@ import { Blog } from "./pages/Blog";
 import { BlogArticle } from "./pages/BlogArticle";
 import { LocationsHub } from "./pages/LocationsHub";
 import { LocationPage } from "./pages/LocationPage";
+import { Pricing } from "./pages/Pricing";
 
 import { NotFound } from "./pages/NotFound";
 
@@ -52,6 +54,8 @@ export const router = createBrowserRouter([
       { path: "services", Component: Services },
       { path: "what-we-do", Component: WhatWeDo },
       { path: "contact", Component: Contact },
+      { path: "enquire", Component: Enquire },
+      { path: "pricing", Component: Pricing },
 
       // Blog / Articles
       { path: "blog", Component: Blog },
