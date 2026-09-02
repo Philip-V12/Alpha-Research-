@@ -1,47 +1,152 @@
 import { Outlet, Link, useLocation } from 'react-router';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight, Zap, MessageCircle, FileText } from 'lucide-react';
 import { useState } from 'react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { WhatsAppButton } from './WhatsAppButton';
 import { ScrollToTop } from './ScrollToTop';
 import { BackToTop } from './BackToTop';
 import { BackBar } from './BackBar';
+import { ExitIntentPopup } from './ExitIntentPopup';
+import { Analytics } from './Analytics';
+import { trackEvent } from './analytics-client';
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION } from '../seo/seo-config';
+
+// Public social / directory profiles. Fill these in as they go live — search
+// engines and AI assistants use `sameAs` to confirm brand identity and to build
+// a Knowledge Panel. Any left as empty strings are filtered out below.
+const SOCIAL_LINKS: string[] = [
+  // 'https://www.linkedin.com/company/alpha-academic-research',
+  // 'https://www.facebook.com/alpharesearch.study',
+  // 'https://www.instagram.com/alpharesearch.study',
+  // 'https://twitter.com/alpharesearch',
+  // 'https://www.youtube.com/@alpharesearch',
+].filter(Boolean);
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#organization`,
   name: 'Alpha Academic Research Consultants',
-  alternateName: SITE_NAME,
+  alternateName: [SITE_NAME, 'Alpha Research India', 'Alpha Academic Research'],
   url: SITE_URL,
+  logo: `${SITE_URL}/og-image.svg`,
+  image: `${SITE_URL}/og-image.svg`,
   description: DEFAULT_DESCRIPTION,
-  email: 'alphaacademicresearch@gmail.com',
+  email: 'info@alpharesearch.study',
   telephone: ['+91-730-654-1212'],
-  areaServed: 'Worldwide',
+  ...(SOCIAL_LINKS.length ? { sameAs: SOCIAL_LINKS } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'IN',
+  },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'info@alpharesearch.study',
+      telephone: '+91-730-654-1212',
+      availableLanguage: ['English', 'Hindi'],
+      areaServed: ['IN', 'AE', 'GB', 'US', 'AU', 'QA', 'SA', 'DE', 'AT', 'CA'],
+    },
+  ],
+  areaServed: [
+    'India', 'UAE', 'United Kingdom', 'United States', 'Australia',
+    'Qatar', 'Saudi Arabia', 'Germany', 'Austria', 'Canada',
+  ],
+  priceRange: '₹₹',
   parentOrganization: {
     '@type': 'Organization',
     name: 'Olasco Ventures India Pvt. Ltd.',
   },
+  foundingDescription: 'Joint venture by IIM and IIT alumni',
   knowsAbout: [
-    'Academic research',
-    'Thesis writing',
-    'Journal publishing assistance',
+    'Thesis writing service India',
+    'PhD thesis help',
+    'Dissertation writing service',
+    'PhD synopsis writing',
     'Research paper writing',
-    'Statistical analysis',
-    'Scopus, SCI, IEEE, PubMed, ABDC publication',
+    'Journal publication support',
+    'Statistical analysis for research',
+    'SPSS analysis for PhD thesis',
+    'MATLAB analysis',
+    'Scopus journal publication',
+    'SCI journal publication',
+    'IEEE paper publication',
+    'PubMed publication',
+    'ABDC journal publication',
+    'Thesis editing and proofreading',
+    'Academic editing service India',
+    'LaTeX formatting',
+    'APA MLA Harvard referencing',
+    'ANSYS simulation',
+    'CFD analysis',
+    'Zero plagiarism academic writing',
+    'iThenticate plagiarism report',
+    'AI detection free academic content',
+    'Literature review writing',
+    'Research methodology writing',
+    'Academic research consultancy India',
   ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Academic Research Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Thesis Writing Service' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PhD Synopsis Writing' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Statistical Analysis (SPSS / MATLAB / R)' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Research Paper Writing' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Journal Publication Support (Scopus / SCI / IEEE / PubMed)' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Thesis Editing & Proofreading' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Dissertation Writing' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Literature Review Writing' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Research Methodology Writing' } },
+    ],
+  },
 };
 
 const LOGO_SRC = 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400';
 
 export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [urgencyDismissed, setUrgencyDismissed] = useState(false);
   const location = useLocation();
 
   return (
     <div className="min-h-screen bg-white">
+      {/* Analytics (GA4 + Clarity), mobile viewport meta, SPA page-view tracking */}
+      <Analytics />
+
       {/* Scroll to top of page on every route change */}
       <ScrollToTop />
+
+      {/* Exit-intent popup (desktop only — fires on mouse leaving viewport) */}
+      <ExitIntentPopup />
+
+      {/* Urgency banner — 48-hr express delivery */}
+      {!urgencyDismissed && (
+        <div className="bg-amber-500 text-white px-4 py-2.5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-sm font-medium flex-1 justify-center flex-wrap">
+            <Zap size={15} className="shrink-0" />
+            <span>
+              Submission deadline approaching?&nbsp;
+              <strong>48-hour express delivery available</strong> — even on weekends.
+            </span>
+            <Link
+              to="/enquire"
+              className="bg-white text-amber-600 font-bold text-xs px-3 py-1 rounded-lg hover:bg-amber-50 transition shrink-0"
+            >
+              Get Express Help
+            </Link>
+          </div>
+          <button
+            onClick={() => setUrgencyDismissed(true)}
+            aria-label="Dismiss banner"
+            className="text-white/80 hover:text-white transition shrink-0"
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
 
       {/* Site-wide structured data */}
       <script
@@ -73,13 +178,19 @@ export function Layout() {
               <Link to="/what-we-do" className={`transition ${location.pathname === '/what-we-do' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>What We Do</Link>
               <Link to="/services" className={`transition ${location.pathname === '/services' || location.pathname.startsWith('/services/') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Services</Link>
               <Link to="/blog" className={`transition ${location.pathname.startsWith('/blog') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Blog</Link>
+              <Link to="/pricing" className={`transition ${location.pathname === '/pricing' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Pricing</Link>
               <Link to="/about" className={`transition ${location.pathname === '/about' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>About</Link>
               <Link to="/contact" className={`transition ${location.pathname === '/contact' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Contact</Link>
             </nav>
 
             <div className="flex items-center gap-4">
-              <Link to="/contact" className="hidden md:block bg-teal-600 text-white px-6 py-2 rounded-lg hover:bg-teal-700 hover:shadow-xl transition font-semibold">
-                Get Started
+              <Link
+                to="/enquire"
+                onClick={() => trackEvent('cta_click', { cta: 'enquire', source: 'header' })}
+                className="group fx-glow-double fx-breathe inline-flex items-center gap-2 rounded-lg bg-teal-800 px-4 sm:px-6 py-2 font-semibold text-white text-sm sm:text-base whitespace-nowrap ring-1 ring-teal-500/40 transition-colors duration-300 hover:bg-teal-900"
+              >
+                <span>Enquire Now</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               {/* Mobile menu button */}
@@ -99,6 +210,7 @@ export function Layout() {
               <Link to="/what-we-do" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">What We Do</Link>
               <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Services</Link>
               <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Blog</Link>
+              <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Pricing</Link>
               <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">About</Link>
               <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Contact</Link>
             </nav>
@@ -110,13 +222,35 @@ export function Layout() {
       <BackBar />
 
       {/* Page Content */}
-      <main id="main-content">
+      <main id="main-content" className="pb-16 md:pb-0">
         <Outlet />
       </main>
 
       {/* Floating WhatsApp + Go-to-top buttons on every page */}
       <WhatsAppButton />
       <BackToTop />
+
+      {/* Sticky mobile bottom bar — WhatsApp + Enquire (hidden on md+) */}
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 grid grid-cols-2 border-t-2 border-slate-200 shadow-2xl">
+        <a
+          href="https://wa.me/917306541212"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent('contact_whatsapp', { source: 'mobile_bottom_bar' })}
+          className="flex items-center justify-center gap-2 py-4 bg-green-500 text-white font-semibold text-sm hover:bg-green-600 transition"
+        >
+          <MessageCircle size={18} />
+          WhatsApp Us
+        </a>
+        <Link
+          to="/enquire"
+          onClick={() => trackEvent('cta_click', { cta: 'enquire', source: 'mobile_bottom_bar' })}
+          className="flex items-center justify-center gap-2 py-4 bg-teal-600 text-white font-semibold text-sm hover:bg-teal-700 transition"
+        >
+          <FileText size={18} />
+          Enquire Now
+        </Link>
+      </div>
 
       {/* Footer */}
       <footer className="bg-gray-900 text-white py-12">
@@ -170,6 +304,7 @@ export function Layout() {
                 <li><Link to="/about" className="hover:text-teal-400 transition">About Us</Link></li>
                 <li><Link to="/what-we-do" className="hover:text-teal-400 transition">What We Do</Link></li>
                 <li><Link to="/services" className="hover:text-teal-400 transition">Our Services</Link></li>
+                <li><Link to="/pricing" className="hover:text-teal-400 transition">Pricing</Link></li>
                 <li><Link to="/blog" className="hover:text-teal-400 transition">Blog</Link></li>
                 <li><Link to="/blog/locations" className="hover:text-teal-400 transition">Locations</Link></li>
                 <li><Link to="/contact" className="hover:text-teal-400 transition">Contact</Link></li>
