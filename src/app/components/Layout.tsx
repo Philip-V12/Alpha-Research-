@@ -187,7 +187,7 @@ export function Layout() {
               <Link
                 to="/enquire"
                 onClick={() => trackEvent('cta_click', { cta: 'enquire', source: 'header' })}
-                className="group fx-glow-double fx-breathe inline-flex items-center gap-2 rounded-lg bg-teal-800 px-4 sm:px-6 py-2 font-semibold text-white text-sm sm:text-base whitespace-nowrap ring-1 ring-teal-500/40 transition-colors duration-300 hover:bg-teal-900"
+                className="group fx-glow-double fx-breathe hidden md:inline-flex items-center gap-2 rounded-lg bg-teal-800 px-4 sm:px-6 py-2 font-semibold text-white text-sm sm:text-base whitespace-nowrap ring-1 ring-teal-500/40 transition-colors duration-300 hover:bg-teal-900"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -213,6 +213,16 @@ export function Layout() {
               <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Pricing</Link>
               <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">About</Link>
               <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Contact</Link>
+              <Link
+                to="/enquire"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  trackEvent('cta_click', { cta: 'enquire', source: 'mobile_menu' });
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-800 px-4 py-2.5 font-semibold text-white text-sm ring-1 ring-teal-500/40 hover:bg-teal-900 transition"
+              >
+                Enquire Now <ArrowRight className="w-4 h-4" />
+              </Link>
             </nav>
           )}
         </div>
