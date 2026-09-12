@@ -13,7 +13,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       onClick={() => trackEvent('contact_whatsapp', { source: 'floating_button' })}
-      className="fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full shadow-xl hover:shadow-2xl overflow-hidden"
+      className="hidden md:block fixed bottom-6 right-6 z-[100] w-14 h-14 rounded-full shadow-xl hover:shadow-2xl overflow-hidden"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ delay: 0.4, type: 'spring', stiffness: 260, damping: 18 }}
