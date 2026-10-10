@@ -1,0 +1,14 @@
+# Dependencies (do NOT commit — Netlify reinstalls these during the build)
+node_modules/
+
+# Build output (Netlify generates this during the build)
+dist/
+
+# Logs and caches
+*.log
+.cache/
+.DS_Store
+
+# Local env files
+.env
+.env.local
