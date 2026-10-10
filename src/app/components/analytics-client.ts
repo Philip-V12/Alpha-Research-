@@ -17,10 +17,13 @@
 const env = (import.meta as unknown as { env?: Record<string, string> }).env ?? {};
 
 /** Google Analytics 4 Measurement ID, e.g. "G-XXXXXXXXXX". Empty = disabled. */
-export const GA4_ID: string = env.VITE_GA4_ID || '';
+export const GA4_ID: string = env.VITE_GA4_ID || 'G-7NHWL1Y5D5';
+
+/** Google Ads conversion tag ID. Env var overrides the hard-coded default. */
+export const GADS_ID: string = env.VITE_GADS_ID || 'AW-18395198753';
 
 /** Microsoft Clarity project ID, e.g. "abcd1234ef". Empty = disabled. */
-export const CLARITY_ID: string = env.VITE_CLARITY_ID || '';
+export const CLARITY_ID: string = env.VITE_CLARITY_ID || 'yvo57i7wmx';
 
 declare global {
   interface Window {
@@ -45,17 +48,18 @@ export function initAnalytics() {
   if (initialised || typeof window === 'undefined') return;
   initialised = true;
 
-  // ── Google Analytics 4 ──
-  if (GA4_ID) {
+  // ── Google tag (shared by GA4 + Google Ads; loaded once) ──
+  if (GA4_ID || GADS_ID) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag() {
       // eslint-disable-next-line prefer-rest-params
       window.dataLayer!.push(arguments);
     };
     window.gtag('js', new Date());
-    // We send page_view manually on each SPA route change instead.
-    window.gtag('config', GA4_ID, { send_page_view: false });
-    injectScript(`https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`);
+    // We send GA4 page_view manually on each SPA route change instead.
+    if (GA4_ID) window.gtag('config', GA4_ID, { send_page_view: false });
+    if (GADS_ID) window.gtag('config', GADS_ID);
+    injectScript(`https://www.googletagmanager.com/gtag/js?id=${GA4_ID || GADS_ID}`);
   }
 
   // ── Microsoft Clarity ──
@@ -79,7 +83,7 @@ export function initAnalytics() {
 
 /** Record an SPA page view (GA4). Call on every route change. */
 export function trackPageView(path: string, title?: string) {
-  if (GA4_ID && window.gtag) {
+  if ((GA4_ID || GADS_ID) && window.gtag) {
     window.gtag('event', 'page_view', {
       page_path: path,
       page_location: window.location.href,
@@ -93,7 +97,7 @@ export function trackPageView(path: string, title?: string) {
  * @example trackEvent('generate_lead', { form: 'enquiry', service: 'Thesis' })
  */
 export function trackEvent(name: string, params: Record<string, unknown> = {}) {
-  if (GA4_ID && window.gtag) {
+  if ((GA4_ID || GADS_ID) && window.gtag) {
     window.gtag('event', name, params);
   }
   if (CLARITY_ID && window.clarity) {
