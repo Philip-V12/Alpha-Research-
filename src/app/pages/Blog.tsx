@@ -80,6 +80,8 @@ export function Blog() {
                   <ImageWithFallback
                     src={article.image}
                     alt={article.imageAlt}
+                    width={1200}
+                    height={675}
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
