@@ -128,7 +128,7 @@ export function WhatWeDo() {
   return (
     <div className="min-h-screen bg-white">
       <Seo
-        title="What We Do | End-to-End PhD & Research Support | Alpha Research India"
+        title="What We Do | End-to-End PhD & Research Support"
         description="Alpha Research delivers end-to-end academic support: thesis & dissertation writing, PhD synopsis, SPSS/MATLAB/R statistical analysis, ANSYS/CFD simulation, LaTeX formatting, and Scopus/SCI/IEEE journal publication — zero plagiarism guaranteed."
         keywords={[
           'end to end PhD research support',
@@ -146,6 +146,7 @@ export function WhatWeDo() {
           'full research support service',
         ]}
       />
+      <h1 className="sr-only">What We Do: End-to-End PhD, Thesis &amp; Journal Publication Support</h1>
 
       {/* Banner-Style Slider */}
       <section className="relative overflow-hidden">
