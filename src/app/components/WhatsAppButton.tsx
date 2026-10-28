@@ -25,6 +25,8 @@ export function WhatsAppButton() {
       <img
         src={whatsappLogo}
         alt="Chat with us on WhatsApp"
+        width={56}
+        height={56}
         className="relative w-full h-full object-cover rounded-full"
       />
     </motion.a>
