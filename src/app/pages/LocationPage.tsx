@@ -20,8 +20,8 @@ export function LocationPage() {
   // Feature a rotating subset of keyword phrases as chips (kept readable).
   const chipKeywords = allKeywords.slice(0, 18);
 
-  const title = `Research & PhD Support in ${city.name} | Alpha Research`;
-  const metaDescription = `PhD thesis writing, research paper, statistics, and journal publication support in ${city.name}, ${city.region}. Zero plagiarism, zero AI — original, expert help from Alpha Research.`;
+  const title = `Journal Publication & PhD Help in ${city.name} | Alpha Research`;
+  const metaDescription = `Journal publication, PhD thesis, research paper & statistics help in ${city.name}, ${city.region}. Zero plagiarism, zero AI. Get a free quote.`;
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -63,7 +63,7 @@ export function LocationPage() {
             <span className="text-sm font-semibold uppercase tracking-wide text-white/80">{city.region}, {city.country}</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">
-            Research & PhD Support in {city.name}
+            Journal Publication & PhD Research Support in {city.name}
           </h1>
           <p className="text-base md:text-xl text-white/95 leading-relaxed max-w-4xl">{content.heroIntro}</p>
         </div>
