@@ -1,0 +1,14 @@
+{
+  "title": "Alpha Research | PhD Thesis, Research Paper & Journal Publication Support",
+  "description": "Connect with expert consultants for comprehensive academic research services, including thesis writing, editing, statistical analysis, and journal publication support.",
+  "robots": {
+    "index": true
+  },
+  "customScripts": {
+    "headStart": "<meta name=\"wb:op\" content=\"901555c30ffcf8c06abb0c0eb309b45a\"/>"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
