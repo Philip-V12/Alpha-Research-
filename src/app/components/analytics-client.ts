@@ -30,6 +30,8 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     clarity?: (...args: unknown[]) => void;
+    /** Set by scripts/prerender.mjs so build-time snapshots never load or record analytics. */
+    __PRERENDER__?: boolean;
   }
 }
 
@@ -45,7 +47,7 @@ function injectScript(src: string, async = true) {
 
 /** Load the analytics vendors once. Safe to call repeatedly; no-op after first. */
 export function initAnalytics() {
-  if (initialised || typeof window === 'undefined') return;
+  if (initialised || typeof window === 'undefined' || window.__PRERENDER__) return;
   initialised = true;
 
   // ── Google tag (shared by GA4 + Google Ads; loaded once) ──
