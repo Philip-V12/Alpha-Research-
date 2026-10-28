@@ -80,7 +80,9 @@ export function BlogArticle() {
       {/* Cover image */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 md:-mt-10 relative z-10">
         <div className="rounded-2xl overflow-hidden shadow-2xl h-52 md:h-80">
-          <ImageWithFallback src={article.image} alt={article.imageAlt} className="w-full h-full object-cover" />
+          <ImageWithFallback src={article.image} alt={article.imageAlt}
+                    width={1200}
+                    height={675} className="w-full h-full object-cover" />
         </div>
       </div>
 
@@ -142,7 +144,9 @@ export function BlogArticle() {
                   className="group bg-white rounded-xl overflow-hidden shadow border border-gray-100 hover:shadow-lg transition"
                 >
                   <div className="h-32 overflow-hidden">
-                    <ImageWithFallback src={a.image} alt={a.imageAlt} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <ImageWithFallback src={a.image} alt={a.imageAlt}
+                    width={1200}
+                    height={675} className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                   </div>
                   <div className="p-4">
                     <h3 className="font-semibold text-gray-900 group-hover:text-teal-600 transition text-sm leading-snug">{a.h1}</h3>
