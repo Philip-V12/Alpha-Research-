@@ -28,14 +28,34 @@ function upsertHeadTag(selector: string, tag: 'meta' | 'link', attrs: Record<str
   document.head.appendChild(el);
 }
 
-export function Seo({ title, description, keywords, path, type = 'website', noindex }: SeoProps) {
+/** Google truncates titles ~60 chars and descriptions ~155 chars. */
+const MAX_TITLE = 60;
+const MAX_DESC = 155;
+
+/** Drop the trailing brand / extra " | " segments until the title fits. */
+function fitTitle(raw: string): string {
+  let t = raw.trim();
+  while (t.length > MAX_TITLE && t.includes(' | ')) t = t.slice(0, t.lastIndexOf(' | '));
+  return t;
+}
+
+/** Trim to the last whole word that fits, ending with an ellipsis. */
+function fitDescription(raw: string): string {
+  const d = raw.trim().replace(/\s+/g, ' ');
+  if (d.length <= MAX_DESC) return d;
+  const cut = d.slice(0, MAX_DESC - 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '') + '…';
+}
+
+export function Seo({ title: rawTitle, description, keywords, path, type = 'website', noindex }: SeoProps) {
   const location = useLocation();
   // Always canonicalise without a trailing slash so /about and /about/ resolve
   // to one URL (matching sitemap.xml).
   const rawPath = path ?? location.pathname;
   const canonicalPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') || '/' : rawPath;
   const canonical = `${SITE_URL}${canonicalPath === '/' ? '' : canonicalPath}`;
-  const desc = description ?? DEFAULT_DESCRIPTION;
+  const title = fitTitle(rawTitle);
+  const desc = fitDescription(description ?? DEFAULT_DESCRIPTION);
   const keywordContent = keywords && keywords.length > 0 ? keywords.join(', ') : '';
 
   useEffect(() => {
