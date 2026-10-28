@@ -15,51 +15,57 @@ interface SeoProps {
   noindex?: boolean;
 }
 
+/**
+ * Replace every existing match of `selector` in <head> with a single element.
+ * React 18 renders <title>/<meta>/<link> where they appear in the tree (inside
+ * <body>), where search engines ignore canonical/robots and fall back to the
+ * shell's generic title, so we write these tags straight into <head>.
+ */
+function upsertHeadTag(selector: string, tag: 'meta' | 'link', attrs: Record<string, string>) {
+  document.head.querySelectorAll(selector).forEach((el) => el.remove());
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  document.head.appendChild(el);
+}
+
 export function Seo({ title, description, keywords, path, type = 'website', noindex }: SeoProps) {
   const location = useLocation();
-  const canonicalPath = path ?? location.pathname;
+  // Always canonicalise without a trailing slash so /about and /about/ resolve
+  // to one URL (matching sitemap.xml).
+  const rawPath = path ?? location.pathname;
+  const canonicalPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') || '/' : rawPath;
   const canonical = `${SITE_URL}${canonicalPath === '/' ? '' : canonicalPath}`;
   const desc = description ?? DEFAULT_DESCRIPTION;
+  const keywordContent = keywords && keywords.length > 0 ? keywords.join(', ') : '';
 
-  // Some hosting/preview templates inject a `<meta name="robots"
-  // content="noindex, nofollow">` into the HTML shell, which blocks the
-  // production site from being indexed. Remove any such injected tag (unless
-  // this page genuinely wants noindex) so search engines can crawl the site.
   useEffect(() => {
-    if (noindex) return;
-    document
-      .querySelectorAll('meta[name="robots"]')
-      .forEach((el) => {
-        const content = (el.getAttribute('content') || '').toLowerCase();
-        if (content.includes('noindex') || content.includes('nofollow')) {
-          el.remove();
-        }
-      });
-  }, [noindex, canonicalPath]);
+    // Collapse any shell/previous <title>s into one.
+    const titles = document.head.querySelectorAll('title');
+    titles.forEach((el, i) => i > 0 && el.remove());
+    document.title = title;
 
-  return (
-    <>
-      <title>{title}</title>
-      <meta name="description" content={desc} />
-      {keywords && keywords.length > 0 && (
-        <meta name="keywords" content={keywords.join(', ')} />
-      )}
-      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
-      <link rel="canonical" href={canonical} />
+    const meta = (key: 'name' | 'property', value: string, content: string) =>
+      upsertHeadTag(`meta[${key}="${value}"]`, 'meta', { [key]: value, content });
 
-      {/* Open Graph */}
-      <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={desc} />
-      <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={OG_IMAGE} />
+    meta('name', 'description', desc);
+    if (keywordContent) meta('name', 'keywords', keywordContent);
+    else document.head.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
+    // Also overrides any `noindex, nofollow` tag a hosting template injected.
+    meta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
+    upsertHeadTag('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonical });
 
-      {/* Twitter */}
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={desc} />
-      <meta name="twitter:image" content={OG_IMAGE} />
-    </>
-  );
+    meta('property', 'og:type', type);
+    meta('property', 'og:site_name', SITE_NAME);
+    meta('property', 'og:title', title);
+    meta('property', 'og:description', desc);
+    meta('property', 'og:url', canonical);
+    meta('property', 'og:image', OG_IMAGE);
+
+    meta('name', 'twitter:card', 'summary_large_image');
+    meta('name', 'twitter:title', title);
+    meta('name', 'twitter:description', desc);
+    meta('name', 'twitter:image', OG_IMAGE);
+  }, [title, desc, keywordContent, noindex, canonical, type]);
+
+  return null;
 }
