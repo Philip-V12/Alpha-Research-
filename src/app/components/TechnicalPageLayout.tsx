@@ -68,7 +68,7 @@ export function TechnicalPageLayout({
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
       <Seo
-        title={`${title} | ${SITE_NAME}`}
+        title={title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`}
         description={description}
         keywords={[...primaryKeywords, ...secondaryKeywords]}
         type="article"
