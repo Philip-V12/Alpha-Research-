@@ -84,12 +84,25 @@ async function main() {
   const usingFullPuppeteer = Boolean(bundledExecPath);
   if (!exePath && !usingFullPuppeteer) throw new Error('No Chromium/Chrome executable found');
 
-  // Static server for dist with SPA fallback to index.html
-  const serve = sirv(DIST, { single: true, dev: false });
-  const server = createServer((req, res) => serve(req, res, () => {
-    res.statusCode = 404;
-    res.end('Not found');
-  }));
+  // Keep the pristine SPA shell in memory and serve it for every route. Never
+  // let the server read dist/index.html after we start writing snapshots —
+  // previously the prerendered homepage overwrote it mid-run while sirv kept
+  // the old Content-Length, so every later route got a truncated shell with
+  // no #root and was saved as a blank page.
+  const SHELL = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const serveAssets = sirv(DIST, { dev: false });
+  const server = createServer((req, res) => {
+    const pathname = (req.url || '/').split('?')[0];
+    const lastSegment = pathname.split('/').pop() || '';
+    if (lastSegment.includes('.')) {
+      return serveAssets(req, res, () => {
+        res.statusCode = 404;
+        res.end('Not found');
+      });
+    }
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(SHELL);
+  });
   await new Promise((r) => server.listen(PORT, r));
 
   const browser = await puppeteer.launch({
@@ -98,23 +111,42 @@ async function main() {
     args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
   });
 
-  let ok = 0;
+  /** @type {Map<string, string>} route -> rendered HTML (written after crawling) */
+  const rendered = new Map();
   try {
     for (const route of ROUTES) {
       const page = await browser.newPage();
       try {
+        // Tell the app it's being prerendered so analytics never load into
+        // (and get baked into) the static snapshots.
+        await page.evaluateOnNewDocument(() => { window.__PRERENDER__ = true; });
         await page.goto(`http://localhost:${PORT}${route}`, {
           waitUntil: 'networkidle0',
           timeout: 30000,
         });
         // Give React a beat to flush title/meta into <head>
         await new Promise((r) => setTimeout(r, 300));
-        const html = '<!DOCTYPE html>' + (await page.evaluate(() => document.documentElement.outerHTML));
-
-        const outDir = route === '/' ? DIST : join(DIST, route);
-        mkdirSync(outDir, { recursive: true });
-        writeFileSync(join(outDir, 'index.html'), html, 'utf8');
-        ok++;
+        const result = await page.evaluate(() => {
+          const root = document.getElementById('root');
+          if (!root || root.children.length === 0) return null;
+          // The shell's static <title>/description/og tags precede the ones
+          // React renders per page; keep only the last (page-specific) copy.
+          const selectors = [
+            'title', 'meta[name="description"]', 'meta[name="robots"]', 'link[rel="canonical"]',
+            'meta[property="og:title"]', 'meta[property="og:description"]', 'meta[property="og:image"]',
+            'meta[name="twitter:card"]',
+          ];
+          for (const sel of selectors) {
+            const els = Array.from(document.head.querySelectorAll(sel));
+            els.slice(0, -1).forEach((el) => el.remove());
+          }
+          return '<!DOCTYPE html>' + document.documentElement.outerHTML;
+        });
+        if (!result) throw new Error('app did not render (#root empty)');
+        if (/<meta name="robots" content="[^"]*noindex/i.test(result) && route !== '/404') {
+          console.warn(`warning: ${route} rendered with a noindex robots tag`);
+        }
+        rendered.set(route, result);
         console.log(`prerendered ${route}`);
       } catch (err) {
         console.warn(`skip ${route}: ${err.message}`);
@@ -126,7 +158,16 @@ async function main() {
     await browser.close();
     server.close();
   }
-  console.log(`prerender complete: ${ok}/${ROUTES.length} routes`);
+
+  // Write `/about` as `about.html` (not `about/index.html`) so Netlify serves
+  // it at the slash-less URL used in canonicals and sitemap.xml, instead of
+  // 301-redirecting `/about` → `/about/`.
+  for (const [route, html] of rendered) {
+    const file = route === '/' ? join(DIST, 'index.html') : join(DIST, `${route.slice(1)}.html`);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, html, 'utf8');
+  }
+  console.log(`prerender complete: ${rendered.size}/${ROUTES.length} routes`);
 }
 
 main().catch((err) => {
