@@ -160,12 +160,12 @@ export function Layout() {
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg shrink-0">
-                <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" className="w-full h-full object-cover" />
+                <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" width={48} height={48} className="w-full h-full object-cover" />
               </div>
               <div className="leading-tight">
-                <h1 className="text-2xl text-slate-900" style={{ fontFamily: "'Merriweather', serif", fontWeight: 900 }}>
+                <div className="text-2xl text-slate-900" style={{ fontFamily: "'Merriweather', serif", fontWeight: 900 }}>
                   Alpha <span className="text-teal-700">Research</span>
-                </h1>
+                </div>
                 <div className="text-[10px] tracking-[0.2em] uppercase text-teal-700 font-semibold">
                   Academic Excellence Guaranteed
                 </div>
@@ -269,7 +269,7 @@ export function Layout() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg shrink-0">
-                  <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" className="w-full h-full object-cover" />
+                  <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" width={48} height={48} className="w-full h-full object-cover" />
                 </div>
                 <div className="leading-tight">
                   <h3 className="text-lg" style={{ fontFamily: "'Merriweather', serif", fontWeight: 900 }}>
