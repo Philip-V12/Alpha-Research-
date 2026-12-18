@@ -249,7 +249,7 @@ export function WhatWeDo() {
       </section>
 
       {/* Detailed Services Grid */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-16 md:py-24 bg-paper">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4 md:mb-6">How We Support Your Research</h2>
@@ -277,7 +277,7 @@ export function WhatWeDo() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-20 bg-teal-600 text-white">
+      <section className="py-16 md:py-20 bg-teal-900 text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
           <p className="text-lg md:text-xl mb-8">

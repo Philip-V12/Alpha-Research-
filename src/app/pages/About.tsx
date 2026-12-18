@@ -22,7 +22,7 @@ export function About() {
           'trusted thesis writing India',
         ]}
       />
-      <section className="bg-teal-600 text-white py-12 md:py-20">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">About Alpha Research</h1>
           <p className="text-lg md:text-2xl">Premier academic research consultancy led by IIM & IIT alumni</p>

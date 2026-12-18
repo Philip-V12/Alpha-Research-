@@ -56,3 +56,5 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 Sitemap: https://alpharesearch.study/sitemap.xml
+
+# LLM-friendly site summary: https://alpharesearch.study/llms.txt

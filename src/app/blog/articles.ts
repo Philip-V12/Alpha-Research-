@@ -28,7 +28,23 @@ export interface Article {
   sections: ArticleSection[];
   /** Related article slugs */
   related: string[];
+  /** ISO date first published (defaults to ARTICLES_PUBLISHED) */
+  published?: string;
+  /** ISO date of the last real content change (defaults to ARTICLES_UPDATED).
+   *  Bump this whenever you revise an article: it feeds the visible
+   *  "Updated" line, Article schema dateModified and sitemap.xml lastmod. */
+  updated?: string;
 }
+
+/** Date the article set went live (from git history). */
+export const ARTICLES_PUBLISHED = '2026-08-18';
+/** Date the article copy was last revised. */
+export const ARTICLES_UPDATED = '2026-08-18';
+
+export const articleDates = (a: Article) => ({
+  published: a.published ?? ARTICLES_PUBLISHED,
+  updated: a.updated ?? a.published ?? ARTICLES_UPDATED,
+});
 
 // All 28 states of India — reused across geo sections for national SEO.
 export const INDIA_STATES =

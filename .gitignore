@@ -3,6 +3,7 @@ node_modules/
 
 # Build output (Netlify generates this during the build)
 dist/
+dist-ssr/
 
 # Logs and caches
 *.log

@@ -30,7 +30,7 @@ export function LocationsHub() {
       />
 
       {/* Hero */}
-      <section className="bg-teal-600 text-white py-16 md:py-24">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-4">
             <MapPin className="w-7 h-7" />

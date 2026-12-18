@@ -78,6 +78,57 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+
+/* ── Alpha Research brand system ─────────────────────────────────────────
+   "The bound thesis": binding navy, ledger blue for actions, foil gold for
+   rules and marks. The site's existing teal/cyan utility classes are remapped
+   to the blue scale (and emerald to foil) so every page picks up the brand
+   without rewriting each file. */
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+
+  --color-teal-50: #eef2fb;
+  --color-teal-100: #dce4f6;
+  --color-teal-200: #bacaee;
+  --color-teal-300: #8fa8e0;
+  --color-teal-400: #6584cf;
+  --color-teal-500: #4566bd;
+  --color-teal-600: #2f4fa6;
+  --color-teal-700: #263f86;
+  --color-teal-800: #1e3268;
+  --color-teal-900: #14264f;
+  --color-teal-950: #0e1b3a;
+
+  --color-cyan-50: #eef2fb;
+  --color-cyan-100: #dce4f6;
+  --color-cyan-200: #bacaee;
+  --color-cyan-300: #8fa8e0;
+  --color-cyan-400: #6584cf;
+  --color-cyan-500: #4566bd;
+  --color-cyan-600: #263f86;
+  --color-cyan-700: #1e3268;
+  --color-cyan-800: #14264f;
+  --color-cyan-900: #0e1b3a;
+
+  --color-emerald-50: #faf5e9;
+  --color-emerald-100: #f3e8cc;
+  --color-emerald-200: #e6d09b;
+  --color-emerald-300: #d9b76a;
+  --color-emerald-400: #c9a24f;
+  --color-emerald-500: #b8913a;
+  --color-emerald-600: #9a782d;
+  --color-emerald-700: #7c6024;
+  --color-emerald-800: #5e491c;
+  --color-emerald-900: #403114;
+
+  --color-ink: #1a2033;
+  --color-paper: #f7f8fb;
+  --color-binding: #14264f;
+  --color-foil: #b8913a;
+  --color-foil-light: #d9b76a;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -135,6 +186,25 @@
 
   html {
     font-size: var(--font-size);
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-foil);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: #dce4f6;
   }
 
   h1 {
@@ -179,31 +249,12 @@
     line-height: 1.5;
   }
 
-  /* Enquire Now button: deep-teal solid with a layered double glow + breathing */
-  @keyframes glow-double {
-    0%, 100% {
-      box-shadow:
-        0 0 0 1px rgba(20, 184, 166, 0.40),
-        0 0 10px 2px rgba(13, 148, 136, 0.50),
-        0 6px 18px -4px rgba(13, 148, 136, 0.50);
-    }
-    50% {
-      box-shadow:
-        0 0 0 2px rgba(20, 184, 166, 0.65),
-        0 0 30px 8px rgba(13, 148, 136, 0.85),
-        0 10px 26px -4px rgba(13, 148, 136, 0.70);
-    }
-  }
-  .fx-glow-double { animation: glow-double 2s ease-in-out infinite; }
-
-  @keyframes breathe {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.045); }
-  }
-  .fx-breathe { animation: breathe 2.4s ease-in-out infinite; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fx-glow-double, .fx-breathe { animation: none; }
+  /* Title-page frame: foil double rule used on the homepage hero card. */
+  .title-page {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--color-foil);
+    box-shadow: 0 0 0 5px #fff, 0 0 0 6px var(--color-foil), 0 24px 48px -24px rgba(20, 38, 79, 0.45);
   }
 
   /* Grid pattern for decorative backgrounds */

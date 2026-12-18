@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router";
+import type { RouteObject } from "react-router";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { About } from "./pages/About";
@@ -44,7 +44,9 @@ import { Pricing } from "./pages/Pricing";
 
 import { NotFound } from "./pages/NotFound";
 
-export const router = createBrowserRouter([
+// Route table shared by the browser router (App.tsx) and the build-time
+// static renderer (src/entry-server.tsx).
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
@@ -103,4 +105,4 @@ export const router = createBrowserRouter([
       { path: "*", Component: NotFound },
     ],
   },
-]);
+];

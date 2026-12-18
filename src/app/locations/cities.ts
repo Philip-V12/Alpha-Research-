@@ -294,6 +294,9 @@ function build(): City[] {
     let slug = slugify(name);
     // Keep earlier (India/UAE) slugs clean; disambiguate later collisions
     // (e.g. a second "Newcastle") with a country suffix so URLs stay unique.
+    // The same city listed twice in one country is a duplicate, not a
+    // namesake: skip it rather than publish two identical pages.
+    if (out.some((c) => c.slug === slug && c.country === country)) return;
     if (seen.has(slug)) {
       slug = `${slug}-${COUNTRY_CODE[country]}`;
       if (seen.has(slug)) return;

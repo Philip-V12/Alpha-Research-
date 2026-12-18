@@ -2,8 +2,9 @@ import { useParams, Link } from 'react-router';
 import { ArrowLeft, ArrowRight, Clock, CheckCircle, Mail } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
-import { SITE_NAME, SITE_URL, OG_IMAGE } from '../seo/seo-config';
-import { getArticle, articles } from '../blog/articles';
+import { SITE_NAME, SITE_URL, LOGO_URL } from '../seo/seo-config';
+import { getArticle, articles, articleDates } from '../blog/articles';
+import { jsonLd as toJsonLd } from '../seo/ssr-head';
 import { NotFound } from './NotFound';
 
 export function BlogArticle() {
@@ -13,6 +14,10 @@ export function BlogArticle() {
   if (!article) return <NotFound />;
 
   const url = `${SITE_URL}/blog/${article.slug}`;
+  const { published, updated } = articleDates(article);
+  const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-IN', {
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+  });
 
   // Article + Breadcrumb structured data for rich results and AI crawlers.
   const jsonLd = {
@@ -25,11 +30,14 @@ export function BlogArticle() {
         image: article.image,
         url,
         keywords: [article.primaryKeyword, ...article.secondaryKeywords].join(', '),
-        author: { '@type': 'Organization', name: SITE_NAME },
+        datePublished: published,
+        dateModified: updated,
+        inLanguage: 'en-IN',
+        author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
         publisher: {
           '@type': 'Organization',
           name: 'Alpha Academic Research Consultants',
-          logo: { '@type': 'ImageObject', url: OG_IMAGE },
+          logo: { '@type': 'ImageObject', url: LOGO_URL },
         },
         mainEntityOfPage: { '@type': 'WebPage', '@id': url },
       },
@@ -57,10 +65,10 @@ export function BlogArticle() {
         path={`/blog/${article.slug}`}
         type="article"
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
 
       {/* Breadcrumb + hero */}
-      <section className="bg-teal-600 text-white py-10 md:py-16">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-10 md:py-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-teal-100 text-sm mb-6" aria-label="Breadcrumb">
             <Link to="/blog" className="inline-flex items-center gap-1 hover:text-white transition">
@@ -71,6 +79,9 @@ export function BlogArticle() {
             <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-semibold">{article.category}</span>
             <span className="flex items-center gap-1 text-teal-100 text-sm">
               <Clock className="w-4 h-4" /> {article.readTime}
+            </span>
+            <span className="text-teal-100 text-sm">
+              Updated <time dateTime={updated}>{updatedLabel}</time>
             </span>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold leading-tight">{article.h1}</h1>

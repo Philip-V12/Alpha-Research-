@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router';
 import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, OG_IMAGE } from '../seo/seo-config';
+import { setSsrHead } from '../seo/ssr-head';
 
 interface SeoProps {
   title: string;
@@ -53,10 +54,19 @@ export function Seo({ title: rawTitle, description, keywords, path, type = 'webs
   // to one URL (matching sitemap.xml).
   const rawPath = path ?? location.pathname;
   const canonicalPath = rawPath.length > 1 ? rawPath.replace(/\/+$/, '') || '/' : rawPath;
-  const canonical = `${SITE_URL}${canonicalPath === '/' ? '' : canonicalPath}`;
+  const canonical = `${SITE_URL}${canonicalPath === '/' ? '/' : canonicalPath}`;
   const title = fitTitle(rawTitle);
   const desc = fitDescription(description ?? DEFAULT_DESCRIPTION);
   const keywordContent = keywords && keywords.length > 0 ? keywords.join(', ') : '';
+  const robots = noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large';
+
+  // Build-time static rendering: no document, so hand the tags to the renderer.
+  if (typeof document === 'undefined') {
+    setSsrHead({
+      title, description: desc, canonical, robots, ogType: type,
+      ogImage: OG_IMAGE, siteName: SITE_NAME, keywords: keywordContent,
+    });
+  }
 
   useEffect(() => {
     // Collapse any shell/previous <title>s into one.
@@ -71,7 +81,7 @@ export function Seo({ title: rawTitle, description, keywords, path, type = 'webs
     if (keywordContent) meta('name', 'keywords', keywordContent);
     else document.head.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
     // Also overrides any `noindex, nofollow` tag a hosting template injected.
-    meta('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
+    meta('name', 'robots', robots);
     upsertHeadTag('link[rel="canonical"]', 'link', { rel: 'canonical', href: canonical });
 
     meta('property', 'og:type', type);
@@ -85,7 +95,7 @@ export function Seo({ title: rawTitle, description, keywords, path, type = 'webs
     meta('name', 'twitter:title', title);
     meta('name', 'twitter:description', desc);
     meta('name', 'twitter:image', OG_IMAGE);
-  }, [title, desc, keywordContent, noindex, canonical, type]);
+  }, [title, desc, keywordContent, robots, canonical, type]);
 
   return null;
 }

@@ -17,8 +17,6 @@ export function LocationPage() {
   const content = generateLocationContent(city);
   const related = getRelatedCities(city, 12);
   const allKeywords = renderKeywords(city.name);
-  // Feature a rotating subset of keyword phrases as chips (kept readable).
-  const chipKeywords = allKeywords.slice(0, 18);
 
   const title = `Journal Publication & PhD Help in ${city.name} | Alpha Research`;
   const metaDescription = `Journal publication, PhD thesis, research paper & statistics help in ${city.name}, ${city.region}. Zero plagiarism, zero AI. Get a free quote.`;
@@ -49,7 +47,7 @@ export function LocationPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
 
       {/* Hero */}
-      <section className="bg-teal-600 text-white py-12 md:py-20">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="text-sm text-white/70 mb-4">
             <Link to="/blog" className="hover:text-white">Blog</Link>
@@ -69,25 +67,11 @@ export function LocationPage() {
         </div>
       </section>
 
-      {/* Keyword chips */}
-      <section className="bg-white py-8 border-b-2 border-gray-100">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-sm font-bold text-gray-500 uppercase mb-3">Services in {city.name}</h2>
-          <div className="flex flex-wrap gap-2">
-            {chipKeywords.map((k) => (
-              <span key={k} className="bg-teal-50 text-teal-700 px-3 py-1.5 rounded-lg text-sm border border-teal-100">
-                {k}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Content sections */}
       <section className="py-12 md:py-16">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 md:space-y-12">
           {content.sections.map((section) => (
-            <div key={section.title} className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100">
+            <div key={section.title} className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6 border-l-4 border-teal-500 pl-4 md:pl-6">
                 {section.title}
               </h2>
@@ -118,7 +102,7 @@ export function LocationPage() {
           </div>
 
           {/* FAQ */}
-          <div className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100">
+          <div className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 border-l-4 border-teal-500 pl-4 md:pl-6">
               Frequently asked questions — {city.name}
             </h2>
@@ -137,7 +121,7 @@ export function LocationPage() {
 
           {/* Nearby locations — internal backlinks between city pages */}
           {related.length > 0 && (
-            <div className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100">
+            <div className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 border-l-4 border-teal-500 pl-4 md:pl-6">
                 Research support in nearby locations
               </h2>

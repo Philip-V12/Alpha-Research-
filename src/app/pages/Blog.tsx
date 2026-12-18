@@ -27,7 +27,7 @@ const blogJsonLd = {
 
 export function Blog() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-paper">
       <Seo
         title={`${BLOG_TITLE} | ${SITE_NAME}`}
         description={BLOG_DESCRIPTION}
@@ -49,7 +49,7 @@ export function Blog() {
       />
 
       {/* Hero */}
-      <section className="bg-teal-600 text-white py-12 md:py-20">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 text-teal-100 mb-4">
             <BookOpen className="w-5 h-5" />

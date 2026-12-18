@@ -50,7 +50,7 @@ export function Services() {
       />
 
       {/* Hero */}
-      <section className="bg-teal-600 text-white py-16 md:py-24">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">Our Services</h1>
           <p className="text-lg md:text-2xl text-white/90 max-w-3xl mx-auto">

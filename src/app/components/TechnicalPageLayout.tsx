@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router';
 import { ArrowRight, CheckCircle, Mail } from 'lucide-react';
 import { ReactNode } from 'react';
 import { Seo } from './Seo';
+import { jsonLd } from '../seo/ssr-head';
 import { ServiceMiniForm } from './ServiceMiniForm';
 import { SITE_NAME, SITE_URL } from '../seo/seo-config';
 
@@ -66,7 +67,7 @@ export function TechnicalPageLayout({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-white">
+    <div className="min-h-screen bg-paper">
       <Seo
         title={title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`}
         description={description}
@@ -75,18 +76,18 @@ export function TechnicalPageLayout({
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(serviceJsonLd) }}
       />
 
       {/* Hero Section */}
-      <section className="bg-teal-600 text-white py-12 md:py-20">
+      <section className="bg-teal-900 text-white border-b-4 border-emerald-500 py-12 md:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 mb-6 md:mb-8">
-            <div className="bg-white/20 backdrop-blur-sm p-4 md:p-6 rounded-2xl w-fit">
+            <div className="bg-white/10 ring-1 ring-emerald-300/50 p-4 md:p-5 rounded-md w-fit">
               {icon}
             </div>
             <div>
-              <h1 className="text-3xl md:text-5xl font-bold mb-2 md:mb-3">{title}</h1>
+              <h1 className="text-3xl md:text-5xl font-semibold mb-2 md:mb-3">{title.split(' | ')[0]}</h1>
               <p className="text-lg md:text-2xl text-white/90">{subtitle}</p>
             </div>
           </div>
@@ -99,7 +100,7 @@ export function TechnicalPageLayout({
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-8 md:space-y-12">
             {sections.map((section, index) => (
-              <div key={index} className="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-gray-100">
+              <div key={index} className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
                 <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 md:mb-6 border-l-4 border-teal-500 pl-4 md:pl-6">
                   {section.title}
                 </h2>

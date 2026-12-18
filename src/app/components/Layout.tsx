@@ -1,7 +1,8 @@
 import { Outlet, Link, useLocation } from 'react-router';
-import { Menu, X, ArrowRight, Zap, MessageCircle, FileText } from 'lucide-react';
+import { Menu, X, ArrowRight, MessageCircle, FileText } from 'lucide-react';
 import { useState } from 'react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
+import { LogoMark, Wordmark } from './LogoMark';
+import { jsonLd } from '../seo/ssr-head';
 import { WhatsAppButton } from './WhatsAppButton';
 import { ScrollToTop } from './ScrollToTop';
 import { BackToTop } from './BackToTop';
@@ -29,8 +30,8 @@ const organizationJsonLd = {
   name: 'Alpha Academic Research Consultants',
   alternateName: [SITE_NAME, 'Alpha Research India', 'Alpha Academic Research'],
   url: SITE_URL,
-  logo: `${SITE_URL}/og-image.svg`,
-  image: `${SITE_URL}/og-image.svg`,
+  logo: `${SITE_URL}/logo.png`,
+  image: `${SITE_URL}/og-image.png`,
   description: DEFAULT_DESCRIPTION,
   email: 'info@alpharesearch.study',
   telephone: ['+91-730-654-1212'],
@@ -104,11 +105,19 @@ const organizationJsonLd = {
   },
 };
 
-const LOGO_SRC = 'https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400';
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  alternateName: 'Alpha Academic Research Consultants',
+  url: `${SITE_URL}/`,
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+};
 
 export function Layout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [urgencyDismissed, setUrgencyDismissed] = useState(false);
   const location = useLocation();
 
   return (
@@ -122,72 +131,41 @@ export function Layout() {
       {/* Exit-intent popup (desktop only — fires on mouse leaving viewport) */}
       <ExitIntentPopup />
 
-      {/* Urgency banner — 48-hr express delivery */}
-      {!urgencyDismissed && (
-        <div className="bg-amber-500 text-white px-4 py-2.5 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm font-medium flex-1 justify-center flex-wrap">
-            <Zap size={15} className="shrink-0" />
-            <span>
-              Submission deadline approaching?&nbsp;
-              <strong>48-hour express delivery available</strong> — even on weekends.
-            </span>
-            <Link
-              to="/enquire"
-              className="bg-white text-amber-600 font-bold text-xs px-3 py-1 rounded-lg hover:bg-amber-50 transition shrink-0"
-            >
-              Get Express Help
-            </Link>
-          </div>
-          <button
-            onClick={() => setUrgencyDismissed(true)}
-            aria-label="Dismiss banner"
-            className="text-white/80 hover:text-white transition shrink-0"
-          >
-            <X size={16} />
-          </button>
-        </div>
-      )}
-
       {/* Site-wide structured data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(websiteJsonLd) }}
       />
 
       {/* Header */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-lg shrink-0">
-                <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" width={48} height={48} className="w-full h-full object-cover" />
-              </div>
-              <div className="leading-tight">
-                <div className="text-2xl text-slate-900" style={{ fontFamily: "'Merriweather', serif", fontWeight: 900 }}>
-                  Alpha <span className="text-teal-700">Research</span>
-                </div>
-                <div className="text-[10px] tracking-[0.2em] uppercase text-teal-700 font-semibold">
-                  Academic Excellence Guaranteed
-                </div>
-              </div>
+            <Link to="/" className="flex items-center gap-3" aria-label="Alpha Research home">
+              <LogoMark className="h-14 w-auto shrink-0" />
+              <Wordmark className="h-11 w-auto" />
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex gap-8">
-              <Link to="/" className={`transition ${location.pathname === '/' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Home</Link>
-              <Link to="/what-we-do" className={`transition ${location.pathname === '/what-we-do' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>What We Do</Link>
-              <Link to="/services" className={`transition ${location.pathname === '/services' || location.pathname.startsWith('/services/') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Services</Link>
-              <Link to="/blog" className={`transition ${location.pathname.startsWith('/blog') ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Blog</Link>
-              <Link to="/pricing" className={`transition ${location.pathname === '/pricing' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Pricing</Link>
-              <Link to="/about" className={`transition ${location.pathname === '/about' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>About</Link>
-              <Link to="/contact" className={`transition ${location.pathname === '/contact' ? 'text-teal-600 font-semibold' : 'text-gray-700 hover:text-teal-600'}`}>Contact</Link>
+            <nav className="hidden lg:flex gap-7 text-[0.95rem]" aria-label="Main">
+              <Link to="/" className={`transition ${location.pathname === '/' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Home</Link>
+              <Link to="/what-we-do" className={`transition ${location.pathname === '/what-we-do' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>What We Do</Link>
+              <Link to="/services" className={`transition ${location.pathname === '/services' || location.pathname.startsWith('/services/') ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Services</Link>
+              <Link to="/blog" className={`transition ${location.pathname.startsWith('/blog') ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Blog</Link>
+              <Link to="/pricing" className={`transition ${location.pathname === '/pricing' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Pricing</Link>
+              <Link to="/about" className={`transition ${location.pathname === '/about' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>About</Link>
+              <Link to="/contact" className={`transition ${location.pathname === '/contact' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Contact</Link>
             </nav>
 
             <div className="flex items-center gap-4">
               <Link
                 to="/enquire"
                 onClick={() => trackEvent('cta_click', { cta: 'enquire', source: 'header' })}
-                className="group fx-glow-double fx-breathe hidden md:inline-flex items-center gap-2 rounded-lg bg-teal-800 px-4 sm:px-6 py-2 font-semibold text-white text-sm sm:text-base whitespace-nowrap ring-1 ring-teal-500/40 transition-colors duration-300 hover:bg-teal-900"
+                className="group hidden md:inline-flex items-center gap-2 rounded-md bg-teal-600 px-5 py-2.5 font-semibold text-white text-sm whitespace-nowrap transition-colors hover:bg-teal-800"
               >
                 <span>Enquire Now</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -196,7 +174,9 @@ export function Layout() {
               {/* Mobile menu button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden text-gray-700 hover:text-teal-600"
+                aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileMenuOpen}
+                className="lg:hidden text-slate-700 hover:text-teal-800 p-1"
               >
                 {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -205,7 +185,7 @@ export function Layout() {
 
           {/* Mobile Navigation */}
           {mobileMenuOpen && (
-            <nav className="md:hidden mt-4 pb-4 flex flex-col gap-4">
+            <nav className="lg:hidden mt-4 pb-4 flex flex-col gap-4" aria-label="Mobile">
               <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Home</Link>
               <Link to="/what-we-do" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">What We Do</Link>
               <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Services</Link>
@@ -219,7 +199,7 @@ export function Layout() {
                   setMobileMenuOpen(false);
                   trackEvent('cta_click', { cta: 'enquire', source: 'mobile_menu' });
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-800 px-4 py-2.5 font-semibold text-white text-sm ring-1 ring-teal-500/40 hover:bg-teal-900 transition"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-teal-600 px-4 py-2.5 font-semibold text-white text-sm hover:bg-teal-800 transition"
               >
                 Enquire Now <ArrowRight className="w-4 h-4" />
               </Link>
@@ -247,7 +227,7 @@ export function Layout() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent('contact_whatsapp', { source: 'mobile_bottom_bar' })}
-          className="flex items-center justify-center gap-2 py-4 bg-green-500 text-white font-semibold text-sm hover:bg-green-600 transition"
+          className="flex items-center justify-center gap-2 py-4 bg-[#1f8f4e] text-white font-semibold text-sm hover:bg-[#187a42] transition"
         >
           <MessageCircle size={18} />
           WhatsApp Us
@@ -255,7 +235,7 @@ export function Layout() {
         <Link
           to="/enquire"
           onClick={() => trackEvent('cta_click', { cta: 'enquire', source: 'mobile_bottom_bar' })}
-          className="flex items-center justify-center gap-2 py-4 bg-teal-600 text-white font-semibold text-sm hover:bg-teal-700 transition"
+          className="flex items-center justify-center gap-2 py-4 bg-teal-900 text-white font-semibold text-sm hover:bg-teal-950 transition"
         >
           <FileText size={18} />
           Enquire Now
@@ -263,68 +243,59 @@ export function Layout() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
+      <footer className="bg-teal-950 text-white py-14 border-t-4 border-emerald-500">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-xl overflow-hidden shadow-lg shrink-0">
-                  <ImageWithFallback src={LOGO_SRC} alt="Alpha Research — Academic Content & Journal Publication Consultancy logo" width={48} height={48} className="w-full h-full object-cover" />
-                </div>
-                <div className="leading-tight">
-                  <h3 className="text-lg" style={{ fontFamily: "'Merriweather', serif", fontWeight: 900 }}>
-                    Alpha Research
-                  </h3>
-                  <div className="text-[10px] tracking-[0.15em] uppercase text-teal-400 font-semibold">
-                    Academic Excellence Guaranteed
-                  </div>
-                </div>
+                <LogoMark dark className="h-12 w-auto shrink-0" />
+                <Wordmark dark className="h-10 w-auto" />
               </div>
-              <p className="text-gray-400 text-sm mb-3">
+              <p className="text-slate-300 text-sm mb-3">
                 Premier academic research consultancy led by IIM & IIT alumni
               </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="bg-teal-900 text-teal-300 px-2 py-1 rounded text-xs">Zero Plagiarism</span>
-                <span className="bg-teal-800 text-teal-200 px-2 py-1 rounded text-xs">Zero AI</span>
+              <div className="flex flex-col gap-1">
+                <a href="mailto:info@alpharesearch.study" className="text-emerald-300 hover:text-emerald-200 text-sm">info@alpharesearch.study</a>
+                <a href="tel:+917306541212" className="text-emerald-300 hover:text-emerald-200 text-sm">+91 730 654 1212</a>
               </div>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Services</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link to="/services/statistical-analysis" className="hover:text-teal-400 transition">Statistical Analysis</Link></li>
-                <li><Link to="/services/dissertation-writing" className="hover:text-teal-400 transition">Dissertation Writing</Link></li>
-                <li><Link to="/services/manuscript-writing" className="hover:text-teal-400 transition">Manuscript Writing</Link></li>
-                <li><Link to="/services/formatting" className="hover:text-teal-400 transition">Formatting (APA/MLA/IEEE)</Link></li>
-                <li><Link to="/services/research-methodology" className="hover:text-teal-400 transition">Research Methodology</Link></li>
+              <h4 className="font-serif text-lg font-semibold mb-4 text-emerald-200">Services</h4>
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li><Link to="/services/statistical-analysis" className="hover:text-emerald-300 transition">Statistical Analysis</Link></li>
+                <li><Link to="/services/dissertation-writing" className="hover:text-emerald-300 transition">Dissertation Writing</Link></li>
+                <li><Link to="/services/manuscript-writing" className="hover:text-emerald-300 transition">Manuscript Writing</Link></li>
+                <li><Link to="/services/formatting" className="hover:text-emerald-300 transition">Formatting (APA/MLA/IEEE)</Link></li>
+                <li><Link to="/services/research-methodology" className="hover:text-emerald-300 transition">Research Methodology</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Resources</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link to="/journals/scopus" className="hover:text-teal-400 transition">Scopus Journals</Link></li>
-                <li><Link to="/journals/sci" className="hover:text-teal-400 transition">SCI Journals</Link></li>
-                <li><Link to="/formats/latex" className="hover:text-teal-400 transition">LaTeX Formatting</Link></li>
-                <li><Link to="/tools/matlab" className="hover:text-teal-400 transition">MATLAB Services</Link></li>
-                <li><Link to="/tools/spss" className="hover:text-teal-400 transition">SPSS Analysis</Link></li>
+              <h4 className="font-serif text-lg font-semibold mb-4 text-emerald-200">Resources</h4>
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li><Link to="/journals/scopus" className="hover:text-emerald-300 transition">Scopus Journals</Link></li>
+                <li><Link to="/journals/sci" className="hover:text-emerald-300 transition">SCI Journals</Link></li>
+                <li><Link to="/formats/latex" className="hover:text-emerald-300 transition">LaTeX Formatting</Link></li>
+                <li><Link to="/tools/matlab" className="hover:text-emerald-300 transition">MATLAB Services</Link></li>
+                <li><Link to="/tools/spss" className="hover:text-emerald-300 transition">SPSS Analysis</Link></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-bold mb-4">Company</h4>
-              <ul className="space-y-2 text-sm text-gray-400">
-                <li><Link to="/about" className="hover:text-teal-400 transition">About Us</Link></li>
-                <li><Link to="/what-we-do" className="hover:text-teal-400 transition">What We Do</Link></li>
-                <li><Link to="/services" className="hover:text-teal-400 transition">Our Services</Link></li>
-                <li><Link to="/pricing" className="hover:text-teal-400 transition">Pricing</Link></li>
-                <li><Link to="/blog" className="hover:text-teal-400 transition">Blog</Link></li>
-                <li><Link to="/blog/locations" className="hover:text-teal-400 transition">Locations</Link></li>
-                <li><Link to="/contact" className="hover:text-teal-400 transition">Contact</Link></li>
+              <h4 className="font-serif text-lg font-semibold mb-4 text-emerald-200">Company</h4>
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li><Link to="/about" className="hover:text-emerald-300 transition">About Us</Link></li>
+                <li><Link to="/what-we-do" className="hover:text-emerald-300 transition">What We Do</Link></li>
+                <li><Link to="/services" className="hover:text-emerald-300 transition">Our Services</Link></li>
+                <li><Link to="/pricing" className="hover:text-emerald-300 transition">Pricing</Link></li>
+                <li><Link to="/blog" className="hover:text-emerald-300 transition">Blog</Link></li>
+                <li><Link to="/blog/locations" className="hover:text-emerald-300 transition">Locations</Link></li>
+                <li><Link to="/contact" className="hover:text-emerald-300 transition">Contact</Link></li>
               </ul>
             </div>
           </div>
           {/* Popular locations — site-wide backlinks to key city pages */}
-          <div className="border-t border-gray-800 pt-8 mb-8">
+          <div className="border-t border-white/10 pt-8 mb-8">
             <h4 className="font-bold mb-4 text-sm">Popular Locations</h4>
-            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-gray-400">
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-slate-300">
               {[
                 ['Chennai', 'chennai'], ['Coimbatore', 'coimbatore'], ['Bengaluru', 'bengaluru'],
                 ['Hyderabad', 'hyderabad'], ['Kochi', 'kochi'], ['Mumbai', 'mumbai'],
@@ -333,26 +304,26 @@ export function Layout() {
                 ['Riyadh', 'riyadh'], ['London', 'london'], ['New York', 'new-york'],
                 ['Berlin', 'berlin'], ['Sydney', 'sydney'],
               ].map(([name, slug]) => (
-                <Link key={slug} to={`/blog/locations/${slug}`} className="hover:text-teal-400 transition">{name}</Link>
+                <Link key={slug} to={`/blog/locations/${slug}`} className="hover:text-emerald-300 transition">{name}</Link>
               ))}
-              <Link to="/blog/locations" className="text-teal-400 font-semibold hover:text-teal-300 transition">All locations →</Link>
+              <Link to="/blog/locations" className="text-emerald-300 font-semibold hover:text-emerald-200 transition">All locations →</Link>
             </div>
           </div>
 
-          <div className="border-t border-gray-800 pt-8">
+          <div className="border-t border-white/10 pt-8">
             <div className="flex justify-center mb-6">
               <button
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300 transition"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200 transition"
               >
                 ↑ Back to top
               </button>
             </div>
-            <p className="text-center text-sm text-gray-400 mb-2">
+            <p className="text-center text-sm text-slate-300 mb-2">
               &copy; 2026 Alpha Academic Research Consultants. All rights reserved.
             </p>
-            <p className="text-center text-xs text-gray-500">
+            <p className="text-center text-xs text-slate-400">
               A venture of Olasco Ventures India Pvt. Ltd.
             </p>
           </div>

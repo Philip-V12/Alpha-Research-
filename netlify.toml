@@ -1,22 +1,56 @@
 # Netlify configuration for Alpha Research (Vite SPA)
 [build]
-  # build:seo = vite build + prerender every route to static HTML so non-JS
-  # crawlers (Bing, GPTBot, ClaudeBot, PerplexityBot, …) get fully-rendered
-  # pages. Prerender soft-fails, so a Chromium hiccup never blocks the deploy.
+  # build:seo = client build + SSR build + static render of every route
+  # (scripts/prerender.mjs) so non-JS crawlers (Bing, GPTBot, ClaudeBot,
+  # PerplexityBot, …) get fully-rendered pages. No headless browser involved.
+  # The build fails if any page fails to render, so an empty shell never ships.
   command = "npm run build:seo"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "22"
-  # Let Puppeteer download & cache its Chromium during install.
-  PUPPETEER_CACHE_DIR = "/opt/build/repo/.cache/puppeteer"
+  # The build no longer uses a headless browser; skip Puppeteer's Chromium download.
+  PUPPETEER_SKIP_DOWNLOAD = "true"
 
-# SPA fallback: serve index.html for any path so client-side routes
-# like /blog and /blog/:slug work on direct load and refresh.
+# Section index pages sit next to a folder of the same name (services.html and
+# services/), so map them explicitly instead of relying on pretty-URL lookup.
+[[redirects]]
+  from = "/services"
+  to = "/services.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog"
+  to = "/blog.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/blog/locations"
+  to = "/blog/locations.html"
+  status = 200
+  force = true
+
+# Duplicate city page removed; send its old URL to the canonical one.
+[[redirects]]
+  from = "/blog/locations/agra-in"
+  to = "/blog/locations/agra"
+  status = 301
+
+# Every real page is prerendered to its own .html file, which Netlify serves
+# before this rule is reached. Anything else is a genuine 404: serve the
+# prerendered 404 page with a 404 status instead of a 200 "soft 404".
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "/404.html"
+  status = 404
+
+# Hashed build assets never change: cache them for a year.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 # Security headers (flagged by Screaming Frog). CSP is kept permissive enough
 # for Google tag/Ads, Clarity, Unsplash images and Google Fonts.

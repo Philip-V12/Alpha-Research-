@@ -7,7 +7,7 @@
     "build": "vite build --config vite.figma.config.ts",
     "prerender": "node scripts/prerender.mjs",
     "gen:locations": "node scripts/gen-locations.mjs",
-    "build:seo": "node scripts/gen-locations.mjs && vite build && node scripts/prerender.mjs",
+    "build:seo": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "dev": "vite --host 0.0.0.0 --config vite.figma.config.ts",
     "preview": "vite preview --config vite.figma.config.ts",
     "format": "oxfmt"
