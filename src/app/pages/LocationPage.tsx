@@ -1,10 +1,9 @@
 import { useParams, Navigate, Link } from 'react-router';
-import { MapPin, ArrowRight, CheckCircle, Mail } from 'lucide-react';
+import { MapPin, ArrowRight, CheckCircle, Mail, GraduationCap } from 'lucide-react';
 import { Seo } from '../components/Seo';
 import { SITE_URL } from '../seo/seo-config';
 import { getCity, getRelatedCities } from '../locations/cities';
 import { generateLocationContent } from '../locations/contentEngine';
-import { renderKeywords } from '../locations/keywordTemplates';
 
 export function LocationPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -16,10 +15,6 @@ export function LocationPage() {
 
   const content = generateLocationContent(city);
   const related = getRelatedCities(city, 12);
-  const allKeywords = renderKeywords(city.name);
-
-  const title = `Journal Publication & PhD Help in ${city.name} | Alpha Research`;
-  const metaDescription = `Journal publication, PhD thesis, research paper & statistics help in ${city.name}, ${city.region}. Zero plagiarism, zero AI. Get a free quote.`;
 
   const faqJsonLd = {
     '@context': 'https://schema.org',
@@ -34,15 +29,23 @@ export function LocationPage() {
   const serviceJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: 'Academic research, thesis writing and journal publication support',
-    provider: { '@type': 'Organization', name: 'Alpha Research' },
-    areaServed: { '@type': 'City', name: city.name, containedInPlace: city.region },
+    serviceType:
+      content.scope === 'full'
+        ? 'PhD thesis, statistics and journal publication support'
+        : 'Statistical analysis, editing and journal publication support',
+    provider: { '@type': 'Organization', name: 'Alpha Research', url: SITE_URL },
+    areaServed: {
+      '@type': 'City',
+      name: city.name,
+      ...(city.alsoKnownAs?.length ? { alternateName: city.alsoKnownAs } : {}),
+      containedInPlace: { '@type': 'AdministrativeArea', name: `${city.region}, ${city.country}` },
+    },
     url: `${SITE_URL}/blog/locations/${city.slug}`,
   };
 
   return (
     <div className="min-h-screen bg-white">
-      <Seo title={title} description={metaDescription} keywords={allKeywords.slice(0, 40)} path={`/blog/locations/${city.slug}`} type="article" />
+      <Seo title={content.title} description={content.description} keywords={content.keywords} path={`/blog/locations/${city.slug}`} type="article" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
 
@@ -60,9 +63,7 @@ export function LocationPage() {
             <MapPin className="w-6 h-6" />
             <span className="text-sm font-semibold uppercase tracking-wide text-white/80">{city.region}, {city.country}</span>
           </div>
-          <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">
-            Journal Publication & PhD Research Support in {city.name}
-          </h1>
+          <h1 className="text-3xl md:text-5xl font-bold mb-4 md:mb-6">{content.h1}</h1>
           <p className="text-base md:text-xl text-white/95 leading-relaxed max-w-4xl">{content.heroIntro}</p>
         </div>
       </section>
@@ -81,25 +82,50 @@ export function LocationPage() {
             </div>
           ))}
 
-          {/* Popular services links */}
+          {/* Services, ordered by what this city's research is known for */}
           <div className="bg-teal-50 p-6 md:p-8 rounded-2xl border border-teal-100">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">Explore our services</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">What {city.name} researchers ask us for</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {[
-                { name: 'Statistical Analysis', url: '/services/statistical-analysis' },
-                { name: 'SPSS Analysis', url: '/services/spss-analysis' },
-                { name: 'Dissertation Writing', url: '/services/dissertation-writing' },
-                { name: 'Manuscript Writing', url: '/services/manuscript-writing' },
-                { name: 'Research Methodology', url: '/services/research-methodology' },
-                { name: 'Formatting (APA/MLA/IEEE)', url: '/services/formatting' },
-              ].map((l) => (
-                <Link key={l.url} to={l.url} className="bg-white p-3 rounded-xl flex items-center justify-between group border border-teal-200 hover:border-teal-500 transition">
-                  <span className="font-semibold text-gray-800 group-hover:text-teal-700 text-sm">{l.name}</span>
-                  <ArrowRight className="w-4 h-4 text-teal-600 group-hover:translate-x-1 transition" />
+              {content.services.map((sv) => (
+                <Link key={sv.url} to={sv.url} className="bg-white p-4 rounded-xl group border border-teal-200 hover:border-teal-500 transition">
+                  <span className="flex items-center justify-between gap-2 font-semibold text-gray-900 group-hover:text-teal-700">
+                    {sv.name}
+                    <ArrowRight className="w-4 h-4 shrink-0 text-teal-600 group-hover:translate-x-1 transition" />
+                  </span>
+                  <span className="block mt-1.5 text-sm text-gray-600 leading-relaxed">{sv.why}</span>
                 </Link>
               ))}
             </div>
           </div>
+
+          {/* Universities in or near this city */}
+          {content.universities && (
+            <div className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 border-l-4 border-teal-500 pl-4 md:pl-6">
+                {content.universities.heading}
+              </h2>
+              <p className="text-gray-700 mb-5">{content.universities.intro}</p>
+              <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2.5">
+                {content.universities.names.map((u) => (
+                  <li key={u} className="flex items-start gap-2 text-gray-800">
+                    <GraduationCap className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
+                    {u}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Areas merged into this city page */}
+          {content.areas && (
+            <div className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 border-l-4 border-teal-500 pl-4 md:pl-6">
+                {content.areas.heading}
+              </h2>
+              <p className="text-gray-700 mb-4">{content.areas.intro}</p>
+              <p className="text-gray-800 leading-relaxed">{content.areas.names.join(' · ')}</p>
+            </div>
+          )}
 
           {/* FAQ */}
           <div className="bg-white p-6 md:p-8 rounded-lg border border-slate-200">
@@ -126,7 +152,7 @@ export function LocationPage() {
                 Research support in nearby locations
               </h2>
               <p className="text-gray-600 mb-5">
-                We also serve scholars in other cities across {city.region} and {city.country}:
+                We also work with researchers in these cities across {city.region} and {city.country}:
               </p>
               <div className="flex flex-wrap gap-2">
                 {related.map((c) => (
@@ -134,7 +160,7 @@ export function LocationPage() {
                     key={c.slug}
                     to={`/blog/locations/${c.slug}`}
                     className="bg-teal-50 text-teal-700 px-3 py-1.5 rounded-lg text-sm border border-teal-100 hover:border-teal-500 hover:bg-teal-100 transition"
-                    title={`Research & PhD support in ${c.name}`}
+                    title={`Research support in ${c.name}`}
                   >
                     {c.name}
                   </Link>

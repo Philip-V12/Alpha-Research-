@@ -17,7 +17,7 @@ const DIST = join(ROOT, 'dist');
 const SSR_ENTRY = join(ROOT, 'dist-ssr', 'entry-server.js');
 
 const ssr = await import(pathToFileURL(SSR_ENTRY).href);
-const { render, getAllPaths, NOT_FOUND_PATH, SITE_URL, SITE_CONTENT_UPDATED, articles, articleDates } = ssr;
+const { render, getAllPaths, NOT_FOUND_PATH, SITE_URL, SITE_CONTENT_UPDATED, articles, articleDates, locationRedirects } = ssr;
 
 const template = readFileSync(join(DIST, 'index.html'), 'utf8');
 if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty #root');
@@ -118,5 +118,16 @@ writeFileSync(
   'utf8',
 );
 
+// Location pages merged into their parent city (neighbourhoods, landmarks and
+// second spellings) redirect permanently, so old links and Google's index
+// carry over to the city page. Netlify reads _redirects before netlify.toml.
+const redirectLines = locationRedirects.map(
+  (r) => `/blog/locations/${r.from}  /blog/locations/${r.to}  301!`,
+);
+// public/_redirects is a stray folder in the repo (it holds an empty
+// main.tsx), and Vite copies it into dist/. Replace the copy with the file.
+rmSync(join(DIST, '_redirects'), { recursive: true, force: true });
+writeFileSync(join(DIST, '_redirects'), `${redirectLines.join('\n')}\n`, 'utf8');
+
 rmSync(join(ROOT, 'dist-ssr'), { recursive: true, force: true });
-console.log(`prerender: ${pages.size} pages + 404.html, sitemap.xml with ${indexable.length} URLs`);
+console.log(`prerender: ${pages.size} pages + 404.html, sitemap.xml with ${indexable.length} URLs, ${redirectLines.length} location redirects`);

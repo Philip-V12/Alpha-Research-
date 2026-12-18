@@ -12,11 +12,12 @@ import { resetSsrHead, getSsrHead } from './app/seo/ssr-head';
 import { SITE_URL, SITE_CONTENT_UPDATED } from './app/seo/seo-config';
 import { articles } from './app/blog/articles';
 import { serviceSlugs } from './app/services/serviceItems';
-import { cities } from './app/locations/cities';
+import { cities, locationRedirects } from './app/locations/cities';
 
 export { SITE_URL, SITE_CONTENT_UPDATED };
 export { articleDates } from './app/blog/articles';
 export { articles };
+export { locationRedirects };
 
 /** A path no route matches; renders the NotFound page for dist/404.html. */
 export const NOT_FOUND_PATH = '/__not-found__';

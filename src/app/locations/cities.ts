@@ -29,6 +29,10 @@ export interface City {
   region: string; // Indian state or UAE emirate/area grouping
   tier: Tier;
   profile?: CityProfile;
+  /** Neighbourhoods and landmarks that redirect here (shown as areas covered). */
+  areas?: string[];
+  /** Other spellings of this city's name that redirect here. */
+  alsoKnownAs?: string[];
 }
 
 export function slugify(name: string): string {
@@ -287,6 +291,34 @@ const COUNTRY_CODE: Record<Country, string> = {
   UK: 'uk', USA: 'us', Qatar: 'qa', 'Saudi Arabia': 'sa',
 };
 
+// Neighbourhoods, landmarks and second spellings of a city that already has
+// its own page. A separate page for each could only repeat the parent city's
+// content, which Google treats as a doorway page and which drags down the
+// whole section. So they get no page of their own: the URL redirects (301) to
+// the parent city, and the parent page lists the areas it covers.
+const DELHI_AREAS = [
+  'Central Delhi', 'Connaught Place', 'Delhi NCR', 'North Delhi', 'North West Delhi', 'South Delhi',
+  'South West Delhi', 'East Delhi', 'West Delhi', 'Dwarka', 'Shahdara', 'Janakpuri', 'Karol Bagh',
+  'Rohini', 'Laxmi Nagar',
+];
+const AREAS_OF: Record<string, string[]> = {
+  'new-delhi': DELHI_AREAS,
+  hyderabad: ['Boduppal'],
+  kochi: ['Ernakulam'],
+  doha: ['Education City', 'West Bay', 'The Pearl'],
+  dubai: UAE_AREAS.filter(([n, r]) => r === 'Dubai' && n !== 'Dubai').map(([n]) => n),
+  'abu-dhabi': UAE_AREAS.filter(([n, r]) => r === 'Abu Dhabi' && n !== 'Abu Dhabi').map(([n]) => n),
+};
+const SPELLINGS_OF: Record<string, string[]> = {
+  bengaluru: ['Bangalore'],
+  tiruchirappalli: ['Trichy'],
+  kozhikode: ['Calicut'],
+  thiruvananthapuram: ['Trivandrum'],
+  belagavi: ['Belgaum'],
+  kalaburagi: ['Gulbarga'],
+  thoothukudi: ['Tuticorin'],
+};
+
 function build(): City[] {
   const seen = new Set<string>();
   const out: City[] = [];
@@ -318,24 +350,61 @@ function build(): City[] {
   return out;
 }
 
+function mergeAliases(all: City[]): { kept: City[]; redirects: CityRedirect[] } {
+  const redirects: CityRedirect[] = [];
+  const merged = new Set<string>();
+  const bySlug = new Map(all.map((c) => [c.slug, c]));
+  const fold = (parentSlug: string, names: string[], key: 'areas' | 'alsoKnownAs') => {
+    const parent = bySlug.get(parentSlug);
+    if (!parent) throw new Error(`locations: merge target "${parentSlug}" has no page`);
+    for (const name of names) {
+      const alias = all.find((c) => c.name === name && c.country === parent.country && c.slug !== parentSlug);
+      if (!alias) continue;
+      merged.add(alias.slug);
+      redirects.push({ from: alias.slug, to: parentSlug });
+      (parent[key] ??= []).push(name);
+    }
+    if (key === 'areas' && parent.tier === 'area') parent.tier = 'metro';
+  };
+  Object.entries(AREAS_OF).forEach(([p, names]) => fold(p, names, 'areas'));
+  Object.entries(SPELLINGS_OF).forEach(([p, names]) => fold(p, names, 'alsoKnownAs'));
+  return { kept: all.filter((c) => !merged.has(c.slug)), redirects };
+}
+
+export interface CityRedirect {
+  from: string;
+  to: string;
+}
+
 // Countries shown as their own sections on the Locations hub (in order).
 export const INTERNATIONAL_COUNTRIES: Country[] = [
   'Australia', 'Austria', 'Germany', 'UK', 'USA', 'Qatar', 'Saudi Arabia',
 ];
 
-export const cities: City[] = build();
+const { kept, redirects } = mergeAliases(build());
 
-export const topIndiaSlugs = TOP_INDIA.map(([n]) => slugify(n));
+export const cities: City[] = kept;
+
+/** Merged location slugs and the city page each one now redirects to. */
+export const locationRedirects: CityRedirect[] = redirects;
+
+export const topIndiaSlugs = TOP_INDIA.map(([n]) => slugify(n)).filter((s) => kept.some((c) => c.slug === s));
 
 export function getCity(slug: string): City | undefined {
   return cities.find((c) => c.slug === slug);
 }
 
-// Related cities for internal linking / backlinks: same region first, then the
-// rest of the same country. Deterministic so each page's links are stable.
+// Related cities for internal linking: the cities that follow this one in its
+// own region (wrapping round), then the rest of the country. Starting from the
+// city's own position means each page links to a different set of neighbours
+// instead of every page in a state repeating the same first dozen.
 export function getRelatedCities(city: City, count = 12): City[] {
-  const sameRegion = cities.filter((c) => c.slug !== city.slug && c.country === city.country && c.region === city.region);
-  const sameCountry = cities.filter((c) => c.slug !== city.slug && c.country === city.country && c.region !== city.region);
+  const region = cities.filter((c) => c.country === city.country && c.region === city.region);
+  const i = region.findIndex((c) => c.slug === city.slug);
+  const sameRegion = [...region.slice(i + 1), ...region.slice(0, Math.max(i, 0))];
+  const country = cities.filter((c) => c.country === city.country && c.region !== city.region);
+  const offset = country.length ? (i * 7 + city.slug.length) % country.length : 0;
+  const sameCountry = [...country.slice(offset), ...country.slice(0, offset)];
   return [...sameRegion, ...sameCountry].slice(0, count);
 }
 
