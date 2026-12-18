@@ -148,19 +148,29 @@ export function Home() {
               </a>
             </div>
           </div>
-          <ul className="title-page rounded-[3px] px-6 py-6 sm:px-9 sm:py-8 divide-y divide-slate-200 text-[1.02rem] text-slate-700">
-            {[
-              'iThenticate similarity and AI report with every deliverable',
-              'Scopus, SCI, IEEE, PubMed and ABDC journal support',
-              '48-hour express delivery for urgent deadlines',
-              'Subject experts in 20+ disciplines, available 24/7',
-            ].map((fact) => (
-              <li key={fact} className="flex gap-3 py-4 first:pt-0 last:pb-0">
-                <CheckCircle className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                <span>{fact}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="bg-white border border-slate-200 border-t-[3px] border-t-teal-900 shadow-[0_18px_40px_-28px_rgba(20,38,79,0.5)]">
+            <p className="px-6 sm:px-8 pt-5 pb-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-emerald-700">
+              Included with every order
+            </p>
+            <dl className="px-6 sm:px-8 pb-2">
+              {[
+                { figure: 'iThenticate', detail: 'Similarity and AI-detection report with every deliverable' },
+                { figure: 'Scopus · SCI', detail: 'Plus IEEE, PubMed and ABDC journal submissions' },
+                { figure: '48 hrs', detail: 'Express delivery when the deadline is close' },
+                { figure: '20+', detail: 'Disciplines covered, with subject experts on call 24/7' },
+              ].map(({ figure, detail }) => (
+                <div
+                  key={figure}
+                  className="grid grid-cols-[7.5rem_1fr] sm:grid-cols-[9rem_1fr] gap-4 items-baseline py-4 border-t border-slate-200"
+                >
+                  <dt className="font-serif text-[1.35rem] sm:text-[1.5rem] leading-tight font-semibold text-teal-950">
+                    {figure}
+                  </dt>
+                  <dd className="text-[0.98rem] leading-snug text-slate-600">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

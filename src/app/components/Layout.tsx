@@ -153,12 +153,12 @@ export function Layout() {
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex gap-7 text-[0.95rem]" aria-label="Main">
               <Link to="/" className={`transition ${location.pathname === '/' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Home</Link>
+              <Link to="/about" className={`transition ${location.pathname === '/about' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>About Us</Link>
               <Link to="/what-we-do" className={`transition ${location.pathname === '/what-we-do' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>What We Do</Link>
               <Link to="/services" className={`transition ${location.pathname === '/services' || location.pathname.startsWith('/services/') ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Services</Link>
-              <Link to="/blog" className={`transition ${location.pathname.startsWith('/blog') ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Blog</Link>
               <Link to="/pricing" className={`transition ${location.pathname === '/pricing' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Pricing</Link>
-              <Link to="/about" className={`transition ${location.pathname === '/about' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>About</Link>
-              <Link to="/contact" className={`transition ${location.pathname === '/contact' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Contact</Link>
+              <Link to="/blog" className={`transition ${location.pathname.startsWith('/blog') ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Blog</Link>
+              <Link to="/contact" className={`transition ${location.pathname === '/contact' ? 'text-teal-800 font-semibold underline decoration-emerald-500 decoration-2 underline-offset-[10px]' : 'text-slate-600 hover:text-teal-800'}`}>Contact Us</Link>
             </nav>
 
             <div className="flex items-center gap-4">
@@ -187,12 +187,12 @@ export function Layout() {
           {mobileMenuOpen && (
             <nav className="lg:hidden mt-4 pb-4 flex flex-col gap-4" aria-label="Mobile">
               <Link to="/" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Home</Link>
+              <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">About Us</Link>
               <Link to="/what-we-do" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">What We Do</Link>
               <Link to="/services" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Services</Link>
-              <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Blog</Link>
               <Link to="/pricing" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Pricing</Link>
-              <Link to="/about" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">About</Link>
-              <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Contact</Link>
+              <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Blog</Link>
+              <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="text-gray-700 hover:text-teal-600 transition">Contact Us</Link>
               <Link
                 to="/enquire"
                 onClick={() => {
